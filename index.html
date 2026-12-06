@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Читательский дневник</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@400;600;700&family=Marck+Script&family=Playfair+Display:wght@600;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f5efe6;
+    --paper:#faf5ec;
+    --brown:#6b4f3a;
+    --brown-dark:#4a3526;
+    --dusty-rose:#b58a85;
+    --lavender:#b3a7c9;
+    --mauve:#8c7a8f;
+    --sand:#d9c5a8;
+    --gold:#d4a017;
+    --blue:#8fb8d4;
+    --red:#b84a3a;
+    --text:#4a3a2e;
+    --border:#d8c7b0;
+    --shadow:0 6px 20px rgba(107,79,58,.12);
+    --fire:#e67e22;
+
+    /* Главная — палитра коллажа */
+    --hero-bg:#e8dcc8;
+    --hero-ink:#2e1f14;
+    --hero-soft:#8a7a68;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Cormorant Garamond', Georgia, serif;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(181,138,133,.08), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(179,167,201,.10), transparent 40%),
+      var(--cream);
+    color:var(--text);line-height:1.6;min-height:100vh;
+  }
+  h1,h2,h3{font-family:'Marck Script', cursive; font-weight:400; letter-spacing:.5px;}
+
+  /* ===== Шапка ===== */
+  header{
+    background:linear-gradient(135deg, var(--brown), var(--brown-dark));
+    color:var(--cream);padding:18px 32px;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+    box-shadow:0 4px 16px rgba(74,53,38,.25);position:sticky; top:0; z-index:10;
+  }
+  header h1{font-size:1.9rem; color:#f3e8d6;}
+  header h1::before{content:"✦ "; color:var(--sand);}
+  nav{display:flex;gap:6px;flex-wrap:wrap;}
+  nav button{
+    background:transparent;border:1px solid rgba(243,232,214,.4);color:var(--cream);
+    padding:6px 16px;border-radius:22px;cursor:pointer;
+    font-family:'Cormorant Garamond', serif;font-size:.95rem;transition:.25s;
+  }
+  nav button:hover,nav button.active{background:var(--cream);color:var(--brown-dark);border-color:var(--cream);}
+
+  main{padding:28px;max-width:1200px;margin:0 auto;}
+  .page{display:none;animation:fade .35s ease;}
+  .page.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  h2{margin-bottom:18px;color:var(--brown);font-size:2rem;}
+  h2::after{content:"";display:block;width:60px;height:2px;background:var(--dusty-rose);margin-top:4px;border-radius:2px;}
+
+  /* ===== ГЛАВНАЯ — коллаж ===== */
+  .hero-page{
+    position:relative;
+    background:var(--hero-bg);
+    border-radius:18px;
+    border:1px solid #d6c6ac;
+    box-shadow:var(--shadow);
+    padding:0;
+    overflow:hidden;
+    min-height:640px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    isolation:isolate;
+  }
+  /* фактура бумаги */
+  .hero-page::before{
+    content:"";
+    position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255,255,255,.18), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(0,0,0,.05), transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* Декоративные коллажные элементы */
+  .collage{
+    position:absolute;inset:0;pointer-events:none;z-index:1;
+  }
+  /* Левая верхняя группа: конверты + розы */
+  .collage-top-left{
+    position:absolute;top:0;left:0;width:55%;height:45%;
+    background-image:url('images/hero-top-left.png');
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:top left;
+  }
+  /* Правый нижний угол: книги + свеча + цветы */
+  .collage-bottom-right{
+    position:absolute;bottom:0;right:0;width:60%;height:55%;
+    background-image:url('images/hero-bottom-right.png');
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:bottom right;
+  }
+  /* Лилии справа сверху */
+  .collage-right{
+    position:absolute;top:15%;right:-20px;width:200px;height:300px;
+    background-image:url('images/hero-lily.png');
+    background-size:contain;background-repeat:no-repeat;
+    opacity:.95;
+  }
+  /* Текстовая страница в правом нижнем углу (фон под текстом) */
+  .collage-paper{
+    position:absolute;bottom:8%;right:6%;width:36%;height:40%;
+    background:rgba(232,220,200,.0);
+    background-image:url('images/hero-paper.png');
+    background-size:cover;
+    transform:rotate(-4deg);
+    opacity:.0; /* при наличии картинки — раскомментируйте opacity */
+    pointer-events:none;
+  }
+
+  /* Если картинок нет — рисуем декоративные фигуры */
+  .hero-page::after{
+    content:"";
+    position:absolute;
+    width:100%;height:100%;
+    inset:0;
+    background:
+      /* конверт слева сверху — угол */
+      linear-gradient(135deg, transparent 48%, #d9c4a8 49%, #d9c4a8 51%, transparent 52%) top left/220px 160px no-repeat,
+      /* конверт второй */
+      linear-gradient(135deg, transparent 48%, #cfb794 49%, #cfb794 51%, transparent 52%) 80px 40px/180px 130px no-repeat,
+      /* книги справа снизу — стопка */
+      linear-gradient(to top, #8a6a43 0 20px, transparent 20px) right 100px bottom 60px/220px 220px no-repeat,
+      linear-gradient(to top, #a8865a 0 14px, transparent 14px) right 120px bottom 90px/180px 180px no-repeat,
+      linear-gradient(to top, #c9a97a 0 12px, transparent 12px) right 140px bottom 120px/140px 140px no-repeat;
+    opacity:.85;
+    z-index:0;
+    pointer-events:none;
+  }
+
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:70px 24px 40px;
+    text-align:center;
+    flex:1;
+  }
+  .hero-eyebrow{
+    font-family:'Cormorant Garamond', serif;
+    font-size:.85rem;
+    letter-spacing:6px;
+    color:var(--hero-soft);
+    text-transform:uppercase;
+    margin-bottom:20px;
+  }
+  .hero-title{
+    font-family:'Playfair Display', 'Marck Script', serif;
+    font-weight:900;
+    font-size:clamp(2.4rem, 7vw, 5rem);
+    color:var(--hero-ink);
+    letter-spacing:2px;
+    line-height:1.05;
+    text-transform:uppercase;
+    margin-bottom:14px;
+    position:relative;
+    text-shadow:0 2px 0 rgba(255,255,255,.3);
+  }
+  .hero-title span{display:block;}
+  .hero-divider{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    margin:22px 0 30px;
+    color:var(--hero-ink);
+    width:min(420px, 90%);
+  }
+  .hero-divider::before,.hero-divider::after{
+    content:"";flex:1;height:1px;background:var(--hero-ink);opacity:.35;
+  }
+  .hero-divider .dot{
+    font-size:1rem;opacity:.7;letter-spacing:8px;
+  }
+
+  .nav-cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:14px;
+    max-width:760px;
+    width:100%;
+    margin:0 auto;
+    position:relative;
+    z-index:3;
+  }
+  .nav-card{
+    background:rgba(250,245,236,.85);
+    backdrop-filter:blur(4px);
+    border:1px solid #c9b79a;
+    border-radius:14px;
+    padding:22px 14px;
+    text-align:center;
+    cursor:pointer;
+    transition:.28s;
+    font-size:1.05rem;
+    color:var(--hero-ink);
+    font-family:'Caveat', cursive;
+    box-shadow:0 3px 12px rgba(74,53,38,.12);
+    position:relative;
+  }
+  .nav-card::before{
+    content:"";position:absolute;inset:4px;border:1px solid rgba(74,53,38,.12);
+    border-radius:10px;pointer-events:none;
+  }
+  .nav-card:hover{
+    transform:translateY(-6px) rotate(-.5deg);
+    box-shadow:0 14px 30px rgba(74,53,38,.22);
+    background:rgba(255,251,244,.95);
+    border-color:var(--brown);
+  }
+  .nav-card .emoji{font-size:2rem;display:block;margin-bottom:8px;}
+  .nav-card .label{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    font-size:.78rem;
+    color:var(--hero-ink);
+  }
+
+  .hero-footer{
+    position:relative;
+    z-index:2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:14px;
+    padding:14px;
+    font-family:'Cormorant Garamond', serif;
+    font-size:.82rem;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--hero-soft);
+  }
+  .hero-footer::before,.hero-footer::after{
+    content:"";height:1px;width:60px;background:var(--hero-soft);opacity:.4;
+  }
+  .hero-footer .stars{
+    font-size:.9rem;color:var(--hero-ink);opacity:.5;
+  }
+
+  /* Адаптив */
+  @media(max-width:800px){
+    .hero-page{min-height:560px;}
+    .collage-top-left{width:75%;height:40%;}
+    .collage-bottom-right{width:80%;height:50%;}
+    .collage-right{display:none;}
+    .hero-inner{padding:50px 16px 30px;}
+    .hero-eyebrow{letter-spacing:3px;font-size:.75rem;}
+  }
+  @media(max-width:500px){
+    .hero-title{font-size:2.1rem;}
+    .nav-cards{grid-template-columns:1fr 1fr;}
+    .hero-footer{font-size:.7rem;letter-spacing:2px;}
+    .hero-footer::before,.hero-footer::after{width:30px;}
+  }
+
+  /* ===== Библиотека ===== */
+  .shelf-wrap{position:relative;margin-bottom:40px;}
+  .books-row{display:flex;gap:5px;align-items:flex-end;min-height:140px;flex-wrap:wrap;padding:0 10px;}
+  .shelf{
+    background:linear-gradient(#c9a97a,#a8865a 70%,#8a6a43);height:16px;border-radius:6px;
+    box-shadow:0 6px 12px rgba(74,53,38,.25), inset 0 -2px 4px rgba(0,0,0,.15);position:relative;
+  }
+  .shelf::before,.shelf::after{content:"";position:absolute;bottom:-8px;width:10px;height:8px;background:#8a6a43;border-radius:0 0 3px 3px;}
+  .shelf::before{left:14px;}
+  .shelf::after{right:14px;}
+  .book-spine{
+    width:38px;height:130px;border-radius:4px 4px 0 0;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:.25s;
+    box-shadow:inset -4px 0 8px rgba(0,0,0,.18), 2px 0 4px rgba(0,0,0,.1);
+    border:1px solid rgba(255,255,255,.15);
+  }
+  .book-spine::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:rgba(255,255,255,.15);border-radius:4px 4px 0 0;}
+  .book-spine:hover{transform:translateY(-8px);}
+  .book-spine span{
+    writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;
+    font-family:'Caveat', cursive;font-size:.85rem;font-weight:700;padding:6px 0;
+    max-height:120px;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.5);letter-spacing:.5px;
+  }
+  .add-spine{
+    width:38px;height:130px;border:2px dashed var(--dusty-rose);border-radius:4px;
+    background:rgba(255,255,255,.3);color:var(--dusty-rose);font-size:1.6rem;cursor:pointer;transition:.2s;
+  }
+  .add-spine:hover{background:rgba(255,255,255,.6);}
+
+  /* ===== Карточка книги ===== */
+  .book-detail{
+    background:var(--paper);border:1px solid var(--border);border-radius:18px;padding:28px;
+    margin-bottom:20px;box-shadow:var(--shadow);position:relative;
+    background-image:linear-gradient(rgba(250,245,236,.92),rgba(250,245,236,.92)),url('images/paper-bg.jpg') center/cover;
+  }
+  .book-detail::before{content:"❦";position:absolute;top:10px;right:18px;color:var(--dusty-rose);font-size:1.4rem;opacity:.6;}
+  .book-detail h3{color:var(--brown-dark);margin-bottom:6px;font-size:1.8rem;}
+  .book-detail .meta{color:var(--mauve);font-size:1rem;margin-bottom:14px;font-style:italic;}
+  .book-detail .field-row{margin-bottom:7px;font-size:1.05rem;}
+  .book-detail .field-row b{color:var(--brown);font-weight:600;}
+  .aesthetic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:14px;}
+  .aesthetic-grid img{width:100%;height:110px;object-fit:cover;border-radius:10px;border:2px solid var(--cream);box-shadow:0 3px 8px rgba(107,79,58,.15);}
+
+  /* ===== Списки ===== */
+  .list-item{
+    background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:14px 18px;
+    margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;
+    box-shadow:0 2px 8px rgba(107,79,58,.06);transition:.2s;
+  }
+  .list-item:hover{transform:translateX(3px);border-color:var(--dusty-rose);}
+  .list-item .info{flex:1;}
+  .list-item .info strong{display:block;color:var(--brown-dark);font-family:'Caveat',cursive;font-size:1.3rem;font-weight:700;}
+  .list-item .info small{color:var(--mauve);font-style:italic;}
+  .btn-sm{
+    background:var(--brown);color:var(--cream);border:none;padding:6px 14px;border-radius:9px;
+    cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:.95rem;transition:.2s;
+  }
+  .btn-sm.danger{background:var(--red);}
+  .btn-sm:hover{opacity:.85;transform:translateY(-1px);}
+  .add-btn{
+    background:linear-gradient(135deg,var(--brown),var(--brown-dark));color:var(--cream);
+    border:none;padding:11px 22px;border-radius:11px;cursor:pointer;
+    font-family:'Caveat',cursive;font-size:1.2rem;margin-bottom:18px;
+    box-shadow:0 4px 12px rgba(107,79,58,.25);transition:.25s;
+  }
+  .add-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(107,79,58,.3);}
+
+  /* ===== ПРОЧИТАНО — трекер ===== */
+  .year-block{
+    background:var(--paper);border:1px solid var(--border);border-radius:14px;
+    padding:16px 20px;margin-bottom:16px;box-shadow:0 2px 10px rgba(107,79,58,.08);
+  }
+  .year-block>summary{
+    cursor:pointer;font-weight:600;color:var(--brown);font-size:1.4rem;
+    font-family:'Caveat',cursive;list-style:none;display:flex;align-items:center;gap:10px;
+  }
+  .year-block>summary::-webkit-details-marker{display:none;}
+  .year-block>summary::before{content:"✦";color:var(--dusty-rose);font-size:1.1rem;transition:.2s;}
+  .year-block[open]>summary::before{transform:rotate(90deg);}
+  .year-block>summary .year-count{
+    margin-left:auto;font-size:.95rem;color:var(--mauve);font-style:italic;font-family:'Cormorant Garamond',serif;
+  }
+
+  .month-block{
+    background:#fffdf8;border:1px solid var(--border);border-radius:14px;
+    margin-top:16px;overflow:hidden;box-shadow:0 2px 8px rgba(107,79,58,.06);
+  }
+  .month-block>summary{
+    cursor:pointer;padding:14px 20px;font-weight:600;color:var(--brown-dark);
+    font-family:'Caveat',cursive;font-size:1.3rem;background:rgba(216,199,176,.2);
+    display:flex;align-items:center;gap:10px;list-style:none;
+  }
+  .month-block>summary::-webkit-details-marker{display:none;}
+  .month-block>summary::after{content:"▾";margin-left:auto;transition:.2s;color:var(--dusty-rose);}
+  .month-block[open]>summary::after{transform:rotate(180deg);}
+
+  .month-content{padding:24px 22px;}
+
+  .tracker-head{
+    display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;
+    margin-bottom:20px;padding-bottom:16px;border-bottom:1px dashed var(--border);
+  }
+  .tracker-title{
+    font-family:'Marck Script',cursive;font-size:2rem;color:var(--brown-dark);
+    text-align:center;letter-spacing:2px;line-height:1.1;
+  }
+  .tracker-title small{
+    display:block;font-family:'Cormorant Garamond',serif;font-size:.9rem;
+    letter-spacing:2px;color:var(--mauve);margin-top:6px;font-style:italic;text-transform:uppercase;
+  }
+  .goal-box{
+    border:1px dashed var(--mauve);border-radius:10px;padding:10px 14px;
+    background:rgba(181,138,133,.06);font-size:.92rem;color:var(--brown);
+  }
+  .goal-box label{display:block;font-family:'Caveat',cursive;font-size:1.1rem;color:var(--mauve);margin-bottom:4px;}
+  .goal-box input{
+    width:100%;border:none;background:transparent;border-bottom:1px solid var(--border);
+    padding:4px 0;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--text);
+  }
+  .goal-box input:focus{outline:none;border-bottom-color:var(--dusty-rose);}
+
+  .days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:20px;}
+  @media(max-width:700px){ .days-grid{grid-template-columns:repeat(4,1fr);} }
+  .day-cell{
+    border:1px solid var(--border);border-radius:8px;padding:8px 6px;
+    background:#fffdf8;display:flex;flex-direction:column;align-items:center;
+    min-height:110px;transition:.2s;position:relative;
+  }
+  .day-cell:hover{border-color:var(--dusty-rose);box-shadow:0 2px 8px rgba(181,138,133,.15);}
+  .day-num{font-family:'Caveat',cursive;font-size:1.1rem;color:var(--brown);font-weight:700;margin-bottom:4px;}
+  .book-icon{width:34px;height:28px;margin:2px 0 4px;stroke:var(--brown);fill:none;stroke-width:1.2;}
+  .day-cell .book-title-input{
+    width:100%;border:none;background:transparent;border-bottom:1px solid var(--border);
+    font-family:'Cormorant Garamond',serif;font-size:.78rem;text-align:center;color:var(--text);padding:2px 0;
+  }
+  .day-cell .book-title-input:focus{outline:none;border-bottom-color:var(--dusty-rose);}
+  .day-cell .pages-input{
+    width:100%;border:none;background:transparent;font-family:'Cormorant Garamond',serif;
+    font-size:.85rem;text-align:center;color:var(--brown);padding:3px 0;margin-top:4px;
+  }
+  .day-cell .pages-input:focus{outline:none;}
+  .day-cell .pages-label{font-size:.7rem;color:var(--mauve);letter-spacing:.5px;text-transform:uppercase;}
+  .day-cell .pages-wrap{
+    display:flex;align-items:center;gap:3px;width:100%;justify-content:center;
+    border-top:1px dotted var(--border);margin-top:4px;padding-top:2px;
+  }
+
+  .tracker-bottom{display:grid;grid-template-columns:1.2fr 1.2fr 1fr;gap:14px;}
+  @media(max-width:900px){ .tracker-bottom{grid-template-columns:1fr;} }
+
+  .mini-card{
+    border:1px solid var(--border);border-radius:10px;padding:14px;
+    background:rgba(216,199,176,.12);
+  }
+  .mini-card h4{
+    font-family:'Caveat',cursive;font-size:1.15rem;color:var(--brown);
+    margin-bottom:10px;display:flex;align-items:center;gap:6px;
+  }
+  .mini-card h4::before{content:"❧";color:var(--dusty-rose);font-size:.9rem;}
+
+  .my-books-list{display:flex;flex-direction:column;gap:8px;}
+  .my-book-row{display:flex;align-items:center;gap:6px;font-size:.9rem;}
+  .my-book-num{
+    width:20px;height:20px;border-radius:50%;border:1px solid var(--brown);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.75rem;color:var(--brown);flex-shrink:0;
+  }
+  .my-book-row input{
+    flex:1;min-width:0;border:none;background:transparent;
+    border-bottom:1px solid var(--border);padding:2px 0;
+    font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--text);
+  }
+  .my-book-row input:focus{outline:none;border-bottom-color:var(--dusty-rose);}
+
+  .mini-stars{display:flex;gap:1px;flex-shrink:0;}
+  .mini-star{position:relative;width:14px;height:14px;cursor:pointer;display:inline-block;}
+  .mini-star svg{position:absolute;inset:0;width:100%;height:100%;stroke:var(--border);fill:none;stroke-width:1.5;}
+  .mini-star svg.f{stroke:var(--gold);}
+  .mini-star .hit{position:absolute;top:0;bottom:0;width:50%;z-index:2;}
+  .mini-star .hit.l{left:0;}
+  .mini-star .hit.r{right:0;}
+
+  .quote-textarea, .notes-textarea{
+    width:100%;min-height:110px;border:none;background:transparent;
+    font-family:'Caveat',cursive;font-size:1.15rem;color:var(--brown-dark);line-height:1.7;padding:4px 0;
+    background-image:linear-gradient(transparent 1.65em, var(--border) 1.65em);
+    background-size:100% 1.7em;background-attachment:local;
+  }
+  .quote-textarea:focus,.notes-textarea:focus{outline:none;}
+
+  /* ===== ФОРМА КНИГИ ===== */
+  .book-form-wrap{
+    background:var(--paper);border:1px solid var(--border);border-radius:18px;
+    padding:28px;box-shadow:var(--shadow);
+    background-image:linear-gradient(rgba(250,245,236,.95),rgba(250,245,236,.95)),url('images/paper-bg.jpg') center/cover;
+  }
+  .form-top{
+    display:grid;grid-template-columns:280px 1fr;gap:28px;margin-bottom:20px;
+    align-items:start;
+  }
+  @media(max-width:800px){ .form-top{grid-template-columns:1fr;} }
+
+  .cover-frame{
+    position:relative;border:3px solid var(--brown);border-radius:12px;
+    padding:6px;background:#fffdf8;
+    box-shadow:inset 0 0 0 5px var(--cream), inset 0 0 0 6px var(--border);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-height:220px;width:100%;
+  }
+  .cover-frame::before,.cover-frame::after{
+    content:"✦";position:absolute;color:var(--dusty-rose);font-size:1rem;
+  }
+  .cover-frame::before{top:-12px;left:50%;transform:translateX(-50%);background:var(--paper);padding:0 6px;}
+  .cover-frame::after{bottom:-12px;left:50%;transform:translateX(-50%);background:var(--paper);padding:0 6px;}
+  .cover-frame .cover-img{
+    max-width:100%;max-height:210px;object-fit:contain;
+    border-radius:6px;display:none;
+  }
+  .cover-frame .cover-placeholder{
+    color:var(--mauve);font-style:italic;text-align:center;font-size:.9rem;
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    padding:16px 8px;
+  }
+  .cover-frame .cover-placeholder .icon{font-size:2rem;color:var(--dusty-rose);}
+  .cover-frame input[type=file]{display:none;}
+  .cover-frame .upload-btn{
+    margin-top:8px;background:var(--brown);color:var(--cream);border:none;
+    padding:6px 14px;border-radius:9px;cursor:pointer;
+    font-family:'Caveat',cursive;font-size:1rem;
+  }
+
+  .fields-col{display:flex;flex-direction:column;gap:12px;}
+  .fields-col .field{display:flex;align-items:baseline;gap:6px;}
+  .fields-col .field label{
+    font-family:'Caveat',cursive;font-size:1.15rem;color:var(--brown);
+    flex-shrink:0;min-width:150px;
+  }
+  .fields-col .field input,
+  .fields-col .field select{
+    flex:1;border:none;background:transparent;border-bottom:1px solid var(--border);
+    padding:4px 0;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--text);
+  }
+  .fields-col .field input:focus,.fields-col .field select:focus{
+    outline:none;border-bottom-color:var(--dusty-rose);
+  }
+  .fields-col .field.range-field{flex-wrap:wrap;}
+  .fields-col .field.range-field input{min-width:80px;}
+
+  .ratings-block{
+    border-top:1px dashed var(--border);padding-top:18px;margin-top:10px;
+    display:grid;gap:14px;
+  }
+  .rating-group label{
+    font-family:'Caveat',cursive;font-size:1.15rem;color:var(--brown);
+    display:block;margin-bottom:6px;
+  }
+  .rating-group .rating-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .rating-group .rating-value{font-size:.95rem;color:var(--mauve);margin-top:4px;font-style:italic;}
+  .rating-group .rating-hint{font-size:.85rem;color:var(--mauve);font-style:italic;}
+
+  .tropes-block{
+    border:2px double var(--brown);border-radius:12px;padding:16px 18px;
+    margin-top:20px;background:rgba(216,199,176,.12);
+  }
+  .tropes-block h3{
+    text-align:center;font-family:'Marck Script',cursive;font-size:1.4rem;
+    color:var(--brown-dark);margin-bottom:12px;position:relative;
+  }
+  .tropes-block h3::before,.tropes-block h3::after{
+    content:"❦";color:var(--dusty-rose);margin:0 8px;font-size:1rem;
+  }
+  .tropes-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;}
+  @media(max-width:600px){ .tropes-list{grid-template-columns:1fr;} }
+  .trope-row{display:flex;align-items:center;gap:8px;font-size:.98rem;}
+  .trope-row input[type=checkbox]{
+    appearance:none;width:16px;height:16px;border:1px solid var(--brown);border-radius:3px;
+    cursor:pointer;position:relative;flex-shrink:0;
+  }
+  .trope-row input[type=checkbox]:checked{background:var(--brown);}
+  .trope-row input[type=checkbox]:checked::after{
+    content:"✓";position:absolute;top:-2px;left:2px;color:var(--cream);font-size:.85rem;
+  }
+  .trope-row input[type=text]{
+    flex:1;border:none;background:transparent;border-bottom:1px dotted var(--border);
+    padding:2px 0;font-family:'Cormorant Garamond',serif;font-size:.98rem;color:var(--text);
+  }
+  .trope-row input[type=text]:focus{outline:none;border-bottom-color:var(--dusty-rose);}
+
+  .thoughts-block{
+    margin-top:20px;border:2px double var(--brown);border-radius:12px;padding:16px 18px;
+    background:rgba(250,245,236,.7);position:relative;
+  }
+  .thoughts-block h3{
+    text-align:center;font-family:'Marck Script',cursive;font-size:1.4rem;
+    color:var(--brown-dark);margin-bottom:12px;
+  }
+  .thoughts-block h3::before,.thoughts-block h3::after{content:"❧";color:var(--dusty-rose);margin:0 8px;font-size:1rem;}
+  .thoughts-block textarea{
+    width:100%;min-height:120px;border:none;background:transparent;
+    font-family:'Caveat',cursive;font-size:1.15rem;color:var(--brown-dark);
+    line-height:1.85;padding:4px 0;resize:vertical;
+    background-image:linear-gradient(transparent 1.75em, var(--border) 1.75em);
+    background-size:100% 1.8em;background-attachment:local;
+  }
+  .thoughts-block textarea:focus{outline:none;}
+
+  .aesthetic-block{
+    border-top:1px dashed var(--border);padding-top:18px;margin-top:18px;
+  }
+  .aesthetic-block label{
+    font-family:'Caveat',cursive;font-size:1.15rem;color:var(--brown);display:block;margin-bottom:8px;
+  }
+  .aesthetic-preview{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+  .aesthetic-preview .thumb{position:relative;width:74px;height:74px;}
+  .aesthetic-preview img{
+    width:100%;height:100%;object-fit:cover;border-radius:10px;
+    border:2px solid var(--cream);box-shadow:0 3px 8px rgba(107,79,58,.15);
+  }
+  .aesthetic-preview .remove{
+    position:absolute;top:-7px;right:-7px;background:var(--red);color:#fff;
+    border:2px solid var(--cream);border-radius:50%;width:22px;height:22px;
+    font-size:.75rem;cursor:pointer;line-height:1;
+  }
+
+  .form-actions{margin-top:20px;display:flex;justify-content:flex-end;gap:12px;}
+
+  .empty{color:var(--mauve);font-style:italic;padding:16px 0;text-align:center;}
+
+  .icon-wrap{
+    position:relative;display:inline-block;width:28px;height:28px;
+    cursor:pointer;transition:.15s;user-select:none;-webkit-tap-highlight-color:transparent;
+  }
+  .icon-wrap:hover{transform:scale(1.15) rotate(-4deg);}
+  .icon-wrap svg{position:absolute;inset:0;width:100%;height:100%;stroke-width:1.5;pointer-events:none;}
+  .icon-wrap svg.base{fill:none;stroke:var(--border);}
+  .icon-wrap svg.fill{fill:none;stroke-linecap:round;stroke-linejoin:round;}
+  .icon-wrap .half-hit{position:absolute;top:0;bottom:0;width:50%;z-index:2;}
+  .icon-wrap .half-hit.left{left:0;}
+  .icon-wrap .half-hit.right{right:0;}
+
+  .icon-emoji{
+    position:relative;display:inline-flex;align-items:center;justify-content:center;
+    width:28px;height:28px;cursor:pointer;font-size:1.4rem;line-height:1;
+    user-select:none;-webkit-tap-highlight-color:transparent;
+    transition:.15s;filter:grayscale(1) opacity(.4);
+  }
+  .icon-emoji:hover{transform:scale(1.2) rotate(-4deg);}
+  .icon-emoji.on{filter:none;}
+  .icon-emoji.half{
+    filter:none;
+    -webkit-mask-image:linear-gradient(90deg, #000 50%, transparent 50%);
+    mask-image:linear-gradient(90deg, #000 50%, transparent 50%);
+    opacity:1;
+  }
+  .icon-emoji .half-hit{position:absolute;top:0;bottom:0;width:50%;z-index:2;}
+  .icon-emoji .half-hit.left{left:0;}
+  .icon-emoji .half-hit.right{right:0;}
+
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--cream);}
+  ::-webkit-scrollbar-thumb{background:var(--dusty-rose);border-radius:5px;}
+
+  @media(max-width:600px){
+    main{padding:16px;}
+    header{padding:14px 18px;}
+    header h1{font-size:1.5rem;}
+    .tracker-head{grid-template-columns:1fr;}
+    .tracker-title{font-size:1.5rem;}
+    .month-content{padding:16px 12px;}
+    .fields-col .field{flex-direction:column;align-items:flex-start;gap:2px;}
+    .fields-col .field label{min-width:0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Читательский дневник</h1>
+  <nav id="nav">
+    <button data-page="home" class="active">Главная</button>
+    <button data-page="library">Библиотека</button>
+    <button data-page="plans">Планы</button>
+    <button data-page="read">Прочитанное</button>
+    <button data-page="wish">Хотелки</button>
+    <button data-page="form">Заполнение</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ГЛАВНАЯ — коллаж -->
+  <section class="page active" id="home">
+    <div class="hero-page">
+      <div class="collage">
+        <div class="collage-top-left"></div>
+        <div class="collage-bottom-right"></div>
+        <div class="collage-right"></div>
+        <div class="collage-paper"></div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-eyebrow">· личный архив ·</div>
+        <h2 class="hero-title">
+          <span>Читательский</span>
+          <span>дневник</span>
+        </h2>
+        <div class="hero-divider"><span class="dot">· · ·</span></div>
+
+        <div class="nav-cards">
+          <div class="nav-card" onclick="go('library')">
+            <span class="emoji">📚</span>
+            <span class="label">Библиотека</span>
+          </div>
+          <div class="nav-card" onclick="go('plans')">
+            <span class="emoji">📝</span>
+            <span class="label">Планы на прочтение</span>
+          </div>
+          <div class="nav-card" onclick="go('read')">
+            <span class="emoji">✅</span>
+            <span class="label">Прочитанное</span>
+          </div>
+          <div class="nav-card" onclick="go('wish')">
+            <span class="emoji">💖</span>
+            <span class="label">Хотелки</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-footer">
+        <span class="stars">✦ ✦ ✦</span>
+        читай · мечтай · расти
+      </div>
+    </div>
+  </section>
+
+  <!-- БИБЛИОТЕКА -->
+  <section class="page" id="library">
+    <h2>Библиотека</h2>
+    <p style="margin-bottom:14px;color:var(--mauve);font-style:italic;">Кликните по корешку — откроется карточка книги. «+» — новый корешок.</p>
+    <div class="shelf-wrap">
+      <div id="shelf" class="books-row"></div>
+      <div class="shelf"></div>
+    </div>
+    <div id="book-detail-wrap"></div>
+  </section>
+
+  <!-- ПЛАНЫ -->
+  <section class="page" id="plans">
+    <h2>Планы на прочтение</h2>
+    <button class="add-btn" onclick="addPlan()">✦ Добавить книгу</button>
+    <div id="plans-list"></div>
+  </section>
+
+  <!-- ПРОЧИТАНО -->
+  <section class="page" id="read">
+    <h2>Прочитанное</h2>
+    <p style="margin-bottom:14px;color:var(--mauve);font-style:italic;">Трекер чтения по месяцам. Года и месяцы можно сворачивать.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
+      <button class="add-btn" onclick="addYear()">✦ Добавить год</button>
+      <button class="add-btn" onclick="addMonthPrompt()" style="background:linear-gradient(135deg,var(--mauve),var(--brown-dark));">✦ Добавить месяц</button>
+    </div>
+    <div id="read-tree"></div>
+  </section>
+
+  <!-- ХОТЕЛКИ -->
+  <section class="page" id="wish">
+    <h2>Хотелки</h2>
+    <button class="add-btn" onclick="addWish()">✦ Добавить в хотелки</button>
+    <div id="wish-list"></div>
+  </section>
+
+  <!-- ФОРМА -->
+  <section class="page" id="form">
+    <h2>Заполнение книги</h2>
+    <form id="bookForm" onsubmit="saveBook(event)">
+      <div class="book-form-wrap">
+
+        <div class="form-top">
+          <div class="cover-frame" id="cover-frame">
+            <img id="cover-preview" class="cover-img" alt="Обложка">
+            <div class="cover-placeholder" id="cover-placeholder">
+              <span class="icon">✧</span>
+              <span>Фото книги<br><small>Загрузите обложку</small></span>
+            </div>
+            <input type="file" id="f-cover" accept="image/*" onchange="previewCover(event)">
+            <button type="button" class="upload-btn" onclick="document.getElementById('f-cover').click()">Выбрать файл</button>
+          </div>
+
+          <div class="fields-col">
+            <div class="field">
+              <label>Название книги:</label>
+              <input type="text" id="f-title" required>
+            </div>
+            <div class="field">
+              <label>Автор:</label>
+              <input type="text" id="f-author" required>
+            </div>
+            <div class="field">
+              <label>Издательство:</label>
+              <input type="text" id="f-publisher" placeholder="АСТ, Эксмо…">
+            </div>
+            <div class="field">
+              <label>Жанр:</label>
+              <input type="text" id="f-genre">
+            </div>
+            <div class="field">
+              <label>Возрастная категория:</label>
+              <select id="f-age">
+                <option>0+</option><option>6+</option><option>12+</option>
+                <option>16+</option><option selected>18+</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Количество страниц:</label>
+              <input type="number" id="f-pages" min="1">
+            </div>
+            <div class="field range-field">
+              <label>Дата прочтения:</label>
+              <input type="text" id="f-date-start" placeholder="с ___" style="flex:0 0 90px;">
+              <span style="color:var(--mauve);">по</span>
+              <input type="text" id="f-date-end" placeholder="___" style="flex:0 0 90px;">
+            </div>
+            <div class="field">
+              <label>Цикл (серия)?</label>
+              <select id="f-series" onchange="toggleSeries()">
+                <option value="no">Нет</option>
+                <option value="yes">Да</option>
+              </select>
+            </div>
+            <div class="field" id="series-field" style="display:none;">
+              <label>Название цикла / №:</label>
+              <input type="text" id="f-series-name" placeholder="название и номер">
+            </div>
+          </div>
+        </div>
+
+        <div class="ratings-block">
+          <div class="rating-group">
+            <label>Оценка (10 звёзд)</label>
+            <div class="rating-row" id="stars"></div>
+            <div class="rating-hint">Клик по левой половине — 0.5, по правой — 1. Повторный клик сбрасывает.</div>
+            <div class="rating-value" id="stars-val">Оценка: 0 / 10</div>
+          </div>
+          <div class="rating-group">
+            <label>Слёзы / Стекло (10 капель)</label>
+            <div class="rating-row" id="drops"></div>
+            <div class="rating-value" id="drops-val">Слёзы: 0 / 10</div>
+          </div>
+          <div class="rating-group">
+            <label>Острота 18+ (10 огоньков)</label>
+            <div class="rating-row" id="chilis"></div>
+            <div class="rating-value" id="chilis-val">Острота: 0 / 10</div>
+          </div>
+          <div class="rating-group">
+            <label>Юмор / Шутки (10 смеющихся смайликов)</label>
+            <div class="rating-row" id="laughs"></div>
+            <div class="rating-hint">Клик по левой половине — 0.5, по правой — 1.</div>
+            <div class="rating-value" id="laughs-val">Юмор: 0 / 10</div>
+          </div>
+        </div>
+
+        <div class="tropes-block">
+          <h3>Популярные тропы</h3>
+          <div class="tropes-list" id="tropes-list">
+            <label class="trope-row"><input type="checkbox" data-trope="slow burn"> slow burn</label>
+            <label class="trope-row"><input type="checkbox" data-trope="от ненависти до любви"> от ненависти до любви</label>
+            <label class="trope-row"><input type="checkbox" data-trope="фиктивные отношения"> фиктивные отношения</label>
+            <label class="trope-row"><input type="checkbox" data-trope="спортивная романтика"> спортивная романтика</label>
+            <label class="trope-row"><input type="checkbox" data-trope="уютный и солнечный"> уютный и солнечный</label>
+            <label class="trope-row"><input type="checkbox" data-trope="золотой ретривер"> золотой ретривер</label>
+            <label class="trope-row"><input type="checkbox" data-trope="запретная любовь"> запретная любовь</label>
+            <label class="trope-row"><input type="checkbox" data-trope="__custom1__" class="custom-trope-check"> <input type="text" class="custom-trope-text" placeholder="свой троп…" style="flex:1;border:none;background:transparent;border-bottom:1px dotted var(--border);"></label>
+            <label class="trope-row"><input type="checkbox" data-trope="__custom2__" class="custom-trope-check"> <input type="text" class="custom-trope-text" placeholder="свой троп…" style="flex:1;border:none;background:transparent;border-bottom:1px dotted var(--border);"></label>
+          </div>
+        </div>
+
+        <div class="thoughts-block">
+          <h3>Мои мысли</h3>
+          <textarea id="f-review" placeholder="Аннотация / мнение…"></textarea>
+        </div>
+
+        <div class="aesthetic-block">
+          <label>Картинки по эстетике книги</label>
+          <input type="file" accept="image/*" multiple onchange="addAesthetic(event)">
+          <div class="aesthetic-preview" id="aesthetic-preview"></div>
+          <small style="color:var(--mauve);font-style:italic;">Добавьте изображения, которые ассоциируются с книгой.</small>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-sm">✦ Сохранить книгу</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+</main>
+
+<script>
+/* ===== Хранилище ===== */
+const store = {
+  get:(k,def=[])=>JSON.parse(localStorage.getItem('rd_'+k)||JSON.stringify(def)),
+  set:(k,v)=>localStorage.setItem('rd_'+k,JSON.stringify(v))
+};
+
+/* ===== Навигация ===== */
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('#nav button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.page===id);
+  });
+  renderAll();
+}
+document.querySelectorAll('#nav button').forEach(b=>{
+  b.onclick=()=>go(b.dataset.page);
+});
+
+/* ===== РЕЙТИНГИ ===== */
+const ratingState = { stars:0, drops:0, chilis:0, laughs:0 };
+const paths = {
+  stars: 'M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9z',
+  drops: 'M12 2s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12z'
+};
+const colors = { stars:'var(--gold)', drops:'var(--blue)', chilis:'var(--fire)', laughs:'var(--gold)' };
+const labels = { stars:'Оценка', drops:'Слёзы', chilis:'Острота', laughs:'Юмор' };
+
+function buildSVGRating(container, type){
+  container.innerHTML = '';
+  for (let i = 1; i <= 10; i++){
+    const wrap = document.createElement('div');
+    wrap.className = 'icon-wrap';
+    wrap.dataset.value = i;
+
+    const svgBase = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svgBase.setAttribute('viewBox','0 0 24 24');
+    svgBase.classList.add('base');
+    const pBase = document.createElementNS('http://www.w3.org/2000/svg','path');
+    pBase.setAttribute('d', paths[type]);
+    svgBase.appendChild(pBase);
+    wrap.appendChild(svgBase);
+
+    const svgFill = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svgFill.setAttribute('viewBox','0 0 24 24');
+    svgFill.classList.add('fill');
+    const pFill = document.createElementNS('http://www.w3.org/2000/svg','path');
+    pFill.setAttribute('d', paths[type]);
+    pFill.style.stroke = colors[type];
+    pFill.style.fill = 'none';
+    svgFill.appendChild(pFill);
+    wrap.appendChild(svgFill);
+
+    const left  = document.createElement('div');
+    left.className = 'half-hit left';
+    left.addEventListener('click', e => { e.stopPropagation(); setRating(type, i - 0.5); });
+    const right = document.createElement('div');
+    right.className = 'half-hit right';
+    right.addEventListener('click', e => { e.stopPropagation(); setRating(type, i); });
+
+    wrap.appendChild(left);
+    wrap.appendChild(right);
+    container.appendChild(wrap);
+  }
+  updateRating(type);
+}
+
+function buildEmojiRating(container, type, emoji){
+  container.innerHTML = '';
+  for (let i = 1; i <= 10; i++){
+    const span = document.createElement('span');
+    span.className = 'icon-emoji';
+    span.dataset.value = i;
+    span.textContent = emoji;
+
+    const left  = document.createElement('div');
+    left.className = 'half-hit left';
+    left.addEventListener('click', e => { e.stopPropagation(); setRating(type, i - 0.5); });
+    const right = document.createElement('div');
+    right.className = 'half-hit right';
+    right.addEventListener('click', e => { e.stopPropagation(); setRating(type, i); });
+
+    span.appendChild(left);
+    span.appendChild(right);
+    container.appendChild(span);
+  }
+  updateRating(type);
+}
+
+function setRating(type, value){
+  ratingState[type] = (ratingState[type] === value) ? 0 : value;
+  updateRating(type);
+}
+
+function updateRating(type){
+  const val = ratingState[type];
+
+  if (type === 'stars' || type === 'drops'){
+    document.querySelectorAll(`#${type} .icon-wrap`).forEach(wrap => {
+      const i = +wrap.dataset.value;
+      const svgFill = wrap.querySelector('svg.fill');
+      const pFill = svgFill.querySelector('path');
+      let filled = val >= i ? 1 : (val >= i - 0.5 ? 0.5 : 0);
+
+      if (filled === 0){
+        pFill.style.fill = 'none';
+        pFill.style.opacity = 0;
+        wrap.querySelector('svg.base path').style.stroke = 'var(--border)';
+        svgFill.style.clipPath = 'none';
+      } else if (filled === 1){
+        pFill.style.fill = colors[type];
+        pFill.style.opacity = 1;
+        wrap.querySelector('svg.base path').style.stroke = colors[type];
+        svgFill.style.clipPath = 'none';
+      } else {
+        pFill.style.fill = colors[type];
+        pFill.style.opacity = 1;
+        wrap.querySelector('svg.base path').style.stroke = colors[type];
+        svgFill.style.clipPath = 'inset(0 50% 0 0)';
+      }
+    });
+  } else {
+    document.querySelectorAll(`#${type} .icon-emoji`).forEach(el => {
+      const i = +el.dataset.value;
+      el.classList.remove('on', 'half');
+      if (val >= i) el.classList.add('on');
+      else if (val >= i - 0.5) el.classList.add('half');
+    });
+  }
+
+  const display = Number.isInteger(val) ? val : val.toFixed(1);
+  document.getElementById(type+'-val').textContent = `${labels[type]}: ${display} / 10`;
+}
+
+buildSVGRating(document.getElementById('stars'),'stars');
+buildSVGRating(document.getElementById('drops'),'drops');
+buildEmojiRating(document.getElementById('chilis'),'chilis','🔥');
+buildEmojiRating(document.getElementById('laughs'),'laughs','😂');
+
+/* ===== Обложка ===== */
+let coverData = null;
+function previewCover(e){
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    coverData = ev.target.result;
+    const img = document.getElementById('cover-preview');
+    img.src = coverData;
+    img.style.display = 'block';
+    document.getElementById('cover-placeholder').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+function toggleSeries(){
+  const val = document.getElementById('f-series').value;
+  document.getElementById('series-field').style.display = val === 'yes' ? 'flex' : 'none';
+}
+
+/* ===== Эстетика ===== */
+let aestheticImages = [];
+function addAesthetic(e){
+  const files = [...e.target.files];
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      aestheticImages.push(ev.target.result);
+      renderAestheticPreview();
+    };
+    reader.readAsDataURL(file);
+  });
+  e.target.value = '';
+}
+function renderAestheticPreview(){
+  const wrap = document.getElementById('aesthetic-preview');
+  wrap.innerHTML = '';
+  aestheticImages.forEach((src,i) => {
+    const div = document.createElement('div');
+    div.className = 'thumb';
+    div.innerHTML = `<img src="${src}"><button class="remove" type="button" onclick="removeAesthetic(${i})">✕</button>`;
+    wrap.appendChild(div);
+  });
+}
+function removeAesthetic(i){
+  aestheticImages.splice(i,1);
+  renderAestheticPreview();
+}
+
+/* ===== Сохранение книги ===== */
+function saveBook(e){
+  e.preventDefault();
+
+  const tropes = [];
+  document.querySelectorAll('#tropes-list input[type=checkbox]').forEach(cb => {
+    if (!cb.checked) return;
+    if (cb.dataset.trope === '__custom1__' || cb.dataset.trope === '__custom2__'){
+      const text = cb.parentElement.querySelector('.custom-trope-text').value.trim();
+      if (text) tropes.push(text);
+    } else {
+      tropes.push(cb.dataset.trope);
+    }
+  });
+
+  const book = {
+    id: Date.now(),
+    title: document.getElementById('f-title').value.trim(),
+    author: document.getElementById('f-author').value.trim(),
+    publisher: document.getElementById('f-publisher').value.trim(),
+    genre: document.getElementById('f-genre').value.trim(),
+    age: document.getElementById('f-age').value,
+    pages: +document.getElementById('f-pages').value || 0,
+    series: document.getElementById('f-series').value === 'yes' ? document.getElementById('f-series-name').value : '',
+    dateStart: document.getElementById('f-date-start').value,
+    dateEnd: document.getElementById('f-date-end').value,
+    cover: coverData,
+    rating: ratingState.stars,
+    tears: ratingState.drops,
+    spice: ratingState.chilis,
+    laughs: ratingState.laughs,
+    tropes: tropes,
+    aesthetic: [...aestheticImages],
+    review: document.getElementById('f-review').value
+  };
+
+  const books = store.get('books'); books.push(book); store.set('books', books);
+
+  const lib = store.get('library');
+  lib.push({id:book.id, title:book.title, color:randomColor()});
+  store.set('library', lib);
+
+  document.getElementById('bookForm').reset();
+  coverData = null; aestheticImages = [];
+  document.getElementById('cover-preview').style.display = 'none';
+  document.getElementById('cover-placeholder').style.display = 'flex';
+  renderAestheticPreview();
+  document.getElementById('series-field').style.display = 'none';
+  document.querySelectorAll('#tropes-list input[type=checkbox]').forEach(cb => cb.checked = false);
+  document.querySelectorAll('#tropes-list .custom-trope-text').forEach(inp => inp.value = '');
+
+  ratingState.stars = ratingState.drops = ratingState.chilis = ratingState.laughs = 0;
+  ['stars','drops','chilis','laughs'].forEach(updateRating);
+
+  alert('Книга сохранена!');
+  go('library');
+}
+
+/* ===== Библиотека ===== */
+function randomColor(){
+  const palette=['#6b4f3a','#8c7a8f','#b58a85','#b3a7c9','#a8865a','#8a6a43','#c9a97a','#9c7a6a','#7a6a8c','#ad8a7a'];
+  return palette[Math.floor(Math.random()*palette.length)];
+}
+function renderLibrary(){
+  const wrap = document.getElementById('shelf');
+  const lib = store.get('library');
+  wrap.innerHTML = '';
+  if (lib.length === 0){ wrap.innerHTML = '<p class="empty">Пока пусто. Добавьте первый корешок.</p>'; }
+  lib.forEach(b => {
+    const el = document.createElement('div');
+    el.className = 'book-spine';
+    el.style.background = b.color;
+    el.innerHTML = `<span>${b.title}</span>`;
+    el.title = 'Открыть карточку книги';
+    el.onclick = () => showBookDetail(b.id);
+    wrap.appendChild(el);
+  });
+  const add = document.createElement('button');
+  add.className = 'add-spine'; add.textContent = '+';
+  add.onclick = () => {
+    const t = prompt('Название книги на корешке:');
+    if (!t) return;
+    const lib = store.get('library');
+    lib.push({id:Date.now(), title:t, color:randomColor()});
+    store.set('library', lib); renderLibrary();
+  };
+  wrap.appendChild(add);
+}
+
+function showBookDetail(id){
+  const book = store.get('books').find(b => b.id === id);
+  const wrap = document.getElementById('book-detail-wrap');
+  if (!book){
+    wrap.innerHTML = '<p class="empty">Подробные данные книги отсутствуют. Заполните форму «Заполнение книги».</p>';
+    return;
+  }
+  const fmt = v => Number.isInteger(v) ? v : v.toFixed(1);
+  wrap.innerHTML = `
+    <div class="book-detail">
+      <h3>${book.title}</h3>
+      <div class="meta">${book.author}${book.publisher?' • '+book.publisher:''}${book.genre?' • '+book.genre:''}</div>
+      ${book.cover?`<img src="${book.cover}" style="max-width:160px;border-radius:10px;margin-bottom:14px;border:2px solid var(--cream);box-shadow:0 4px 10px rgba(107,79,58,.18);">`:''}
+      <div class="field-row"><b>Возраст:</b> ${book.age}</div>
+      <div class="field-row"><b>Страниц:</b> ${book.pages}</div>
+      ${book.series?`<div class="field-row"><b>Цикл:</b> ${book.series}</div>`:''}
+      ${book.dateStart||book.dateEnd?`<div class="field-row"><b>Дата:</b> ${book.dateStart||'…'} — ${book.dateEnd||'…'}</div>`:''}
+      <div class="field-row"><b>Оценка:</b> ${fmt(book.rating)} / 10 ⭐</div>
+      <div class="field-row"><b>Слёзы:</b> ${fmt(book.tears)} / 10 💧</div>
+      <div class="field-row"><b>Острота:</b> ${fmt(book.spice||0)} / 10 🔥</div>
+      <div class="field-row"><b>Юмор:</b> ${fmt(book.laughs||0)} / 10 😂</div>
+      ${book.tropes&&book.tropes.length?`<div class="field-row"><b>Тропы:</b> ${book.tropes.join(', ')}</div>`:''}
+      ${book.review?`<div class="field-row" style="margin-top:12px;"><b>Мнение:</b><br>${book.review}</div>`:''}
+      ${book.aesthetic&&book.aesthetic.length?`
+        <div style="margin-top:18px;"><b>Атмосфера книги:</b></div>
+        <div class="aesthetic-grid">
+          ${book.aesthetic.map(src=>`<img src="${src}">`).join('')}
+        </div>`:''}
+    </div>`;
+  wrap.scrollIntoView({behavior:'smooth'});
+}
+
+/* ===== Планы ===== */
+function addPlan(){
+  const title = prompt('Название книги:'); if (!title) return;
+  const author = prompt('Автор:') || '';
+  const plans = store.get('plans'); plans.push({id:Date.now(), title, author}); store.set('plans', plans);
+  renderPlans();
+}
+function delPlan(id){ store.set('plans', store.get('plans').filter(p => p.id !== id)); renderPlans(); }
+function renderPlans(){
+  const wrap = document.getElementById('plans-list'); wrap.innerHTML = '';
+  const plans = store.get('plans');
+  if (!plans.length){ wrap.innerHTML = '<p class="empty">Список пуст.</p>'; return; }
+  plans.forEach(p => {
+    const el = document.createElement('div'); el.className = 'list-item';
+    el.innerHTML = `<div class="info"><strong>${p.title}</strong><small>${p.author}</small></div>
+      <button class="btn-sm danger" onclick="delPlan(${p.id})">Удалить</button>`;
+    wrap.appendChild(el);
+  });
+}
+
+/* ===== ПРОЧИТАНО — трекер ===== */
+const MONTHS_RU = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const DAYS_IN_MONTH = [31,28,31,30,31,30,31,31,30,31,30,31];
+
+function getTrack(){ return store.get('readTrack', {}); }
+function setTrack(v){ store.set('readTrack', v); }
+
+function emptyMonth(){
+  return {
+    goal:'',
+    days:{},
+    myBooks: Array.from({length:5}, () => ({title:'', rating:0})),
+    quote:'',
+    notes:''
+  };
+}
+
+function addYear(){
+  const y = prompt('Какой год добавить? (например, 2025):', new Date().getFullYear());
+  if (!y) return;
+  const track = getTrack();
+  if (track[y]){ alert('Такой год уже есть.'); return; }
+  track[y] = {}; setTrack(track); renderRead();
+}
+
+function addMonthPrompt(){
+  const track = getTrack();
+  const years = Object.keys(track).sort();
+  if (!years.length){ alert('Сначала добавьте год.'); return; }
+  const y = prompt('Год ('+years.join(', ')+'):', years[years.length-1]);
+  if (!y || !track[y]) return;
+  const m = prompt('Месяц (1–12):', new Date().getMonth()+1);
+  if (!m || m<1 || m>12) return;
+  if (track[y][m]){ alert('Этот месяц уже есть.'); return; }
+  track[y][m] = emptyMonth(); setTrack(track); renderRead();
+}
+
+function delMonth(y,m){
+  if (!confirm(`Удалить ${MONTHS_RU[m-1]} ${y}?`)) return;
+  const track = getTrack();
+  delete track[y][m];
+  if (!Object.keys(track[y]).length) delete track[y];
+  setTrack(track); renderRead();
+}
+
+function renderRead(){
+  const wrap = document.getElementById('read-tree');
+  wrap.innerHTML = '';
+  const track = getTrack();
+  const years = Object.keys(track).sort().reverse();
+  if (!years.length){
+    wrap.innerHTML = '<p class="empty">Пока нет ни одного года. Нажмите «Добавить год».</p>';
+    return;
+  }
+  years.forEach(y => {
+    const months = Object.keys(track[y]).sort((a,b)=>+a - +b);
+    const totalPages = sumYearPages(track[y]);
+
+    const yBlock = document.createElement('details');
+    yBlock.className = 'year-block';
+    yBlock.open = true;
+    yBlock.innerHTML = `<summary>${y} год <span class="year-count">${months.length} мес. · ${totalPages} стр.</span></summary>`;
+
+    months.forEach(m => {
+      const monthEl = renderMonthCard(y, m, track[y][m]);
+      yBlock.appendChild(monthEl);
+    });
+    wrap.appendChild(yBlock);
+  });
+}
+
+function sumYearPages(months){
+  let total = 0;
+  Object.values(months).forEach(m => {
+    Object.values(m.days || {}).forEach(d => { total += (+d.pages || 0); });
+  });
+  return total;
+}
+
+function renderMonthCard(y, m, data){
+  const monthIndex = +m - 1;
+  const daysCount = DAYS_IN_MONTH[monthIndex];
+
+  const wrap = document.createElement('details');
+  wrap.className = 'month-block';
+  wrap.open = false;
+  wrap.innerHTML = `
+    <summary>${MONTHS_RU[monthIndex]} · ${sumMonthPages(data)} стр.
+      <button class="btn-sm danger" style="margin-left:auto;font-size:.8rem;padding:3px 10px;"
+        onclick="event.preventDefault();delMonth('${y}','${m}')">✕</button>
+    </summary>
+    <div class="month-content"></div>
+  `;
+  const content = wrap.querySelector('.month-content');
+
+  const head = document.createElement('div');
+  head.className = 'tracker-head';
+  head.innerHTML = `
+    <div class="tracker-title">
+      ТРЕКЕР ЧТЕНИЯ
+      <small>каждая страница — шаг к лучшей версии</small>
+    </div>
+    <div class="goal-box">
+      <label>Моя цель на месяц</label>
+      <input type="text" placeholder="страниц / книг…" value="${escapeAttr(data.goal)}">
+    </div>
+  `;
+  content.appendChild(head);
+  const goalInput = head.querySelector('input');
+  goalInput.addEventListener('input', () => {
+    const track = getTrack();
+    track[y][m].goal = goalInput.value; setTrack(track);
+  });
+
+  const grid = document.createElement('div');
+  grid.className = 'days-grid';
+  for (let d=1; d<=daysCount; d++){
+    const dayData = (data.days && data.days[d]) || {title:'', pages:''};
+    const cell = document.createElement('div');
+    cell.className = 'day-cell';
+    cell.innerHTML = `
+      <div class="day-num">${d}</div>
+      <svg class="book-icon" viewBox="0 0 34 28">
+        <path d="M3 4 Q3 2 5 2 L15 2 L17 4 L17 24 L15 22 L5 22 Q3 22 3 20 Z"/>
+        <path d="M31 4 Q31 2 29 2 L19 2 L17 4 L17 24 L19 22 L29 22 Q31 22 31 20 Z"/>
+        <line x1="17" y1="4" x2="17" y2="22"/>
+      </svg>
+      <input class="book-title-input" type="text" placeholder="книга" value="${escapeAttr(dayData.title)}">
+      <div class="pages-wrap">
+        <span class="pages-label">стр.</span>
+        <input class="pages-input" type="number" min="0" placeholder="0" value="${dayData.pages||''}">
+      </div>
+    `;
+    const tInput = cell.querySelector('.book-title-input');
+    const pInput = cell.querySelector('.pages-input');
+    tInput.addEventListener('input', () => {
+      const track = getTrack();
+      track[y][m].days = track[y][m].days || {};
+      track[y][m].days[d] = track[y][m].days[d] || {title:'', pages:''};
+      track[y][m].days[d].title = tInput.value;
+      setTrack(track);
+    });
+    pInput.addEventListener('input', () => {
+      const track = getTrack();
+      track[y][m].days = track[y][m].days || {};
+      track[y][m].days[d] = track[y][m].days[d] || {title:'', pages:''};
+      track[y][m].days[d].pages = pInput.value;
+      setTrack(track);
+    });
+    grid.appendChild(cell);
+  }
+  content.appendChild(grid);
+
+  const bottom = document.createElement('div');
+  bottom.className = 'tracker-bottom';
+
+  const myBooks = document.createElement('div');
+  myBooks.className = 'mini-card';
+  myBooks.innerHTML = `<h4>Мои книги в этом месяце</h4>`;
+  const list = document.createElement('div');
+  list.className = 'my-books-list';
+  for (let i=0; i<5; i++){
+    const row = document.createElement('div');
+    row.className = 'my-book-row';
+    row.innerHTML = `
+      <span class="my-book-num">${i+1}</span>
+      <input type="text" placeholder="название" value="${escapeAttr(data.myBooks[i]?.title||'')}">
+      <div class="mini-stars" data-idx="${i}"></div>
+    `;
+    list.appendChild(row);
+    const inp = row.querySelector('input');
+    inp.addEventListener('input', () => {
+      const track = getTrack();
+      track[y][m].myBooks[i].title = inp.value; setTrack(track);
+    });
+    buildMiniStars(row.querySelector('.mini-stars'), y, m, i, data.myBooks[i]?.rating||0);
+  }
+  myBooks.appendChild(list);
+  bottom.appendChild(myBooks);
+
+  const quoteCard = document.createElement('div');
+  quoteCard.className = 'mini-card';
+  quoteCard.innerHTML = `<h4>Любимая цитата месяца</h4><textarea class="quote-textarea" placeholder="« … »"></textarea>`;
+  const qta = quoteCard.querySelector('textarea');
+  qta.value = data.quote || '';
+  qta.addEventListener('input', () => {
+    const track = getTrack();
+    track[y][m].quote = qta.value; setTrack(track);
+  });
+  bottom.appendChild(quoteCard);
+
+  const notesCard = document.createElement('div');
+  notesCard.className = 'mini-card';
+  notesCard.innerHTML = `<h4>Заметки</h4><textarea class="notes-textarea" placeholder="важные мысли, эмоции, планы…"></textarea>`;
+  const nta = notesCard.querySelector('textarea');
+  nta.value = data.notes || '';
+  nta.addEventListener('input', () => {
+    const track = getTrack();
+    track[y][m].notes = nta.value; setTrack(track);
+  });
+  bottom.appendChild(notesCard);
+
+  content.appendChild(bottom);
+  return wrap;
+}
+
+function sumMonthPages(data){
+  let total = 0;
+  Object.values(data.days || {}).forEach(d => { total += (+d.pages || 0); });
+  return total;
+}
+
+function buildMiniStars(container, y, m, idx, value){
+  container.innerHTML = '';
+  for (let s=1; s<=5; s++){
+    const star = document.createElement('span');
+    star.className = 'mini-star';
+    star.dataset.val = s;
+    star.innerHTML = `
+      <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9z"/></svg>
+      <div class="hit l"></div>
+      <div class="hit r"></div>
+    `;
+    const svg = star.querySelector('svg');
+    if (value >= s){ svg.classList.add('f'); svg.style.fill='var(--gold)'; }
+    else if (value >= s-0.5){
+      svg.classList.add('f'); svg.style.fill='var(--gold)';
+      svg.style.clipPath = 'inset(0 50% 0 0)';
+    }
+    star.querySelector('.hit.l').addEventListener('click', e => {
+      e.stopPropagation();
+      setMiniStar(y,m,idx, value===(s-0.5)?0:(s-0.5));
+    });
+    star.querySelector('.hit.r').addEventListener('click', e => {
+      e.stopPropagation();
+      setMiniStar(y,m,idx, value===s?0:s);
+    });
+    container.appendChild(star);
+  }
+}
+
+function setMiniStar(y,m,idx,newVal){
+  const track = getTrack();
+  if (!track[y]||!track[y][m]) return;
+  track[y][m].myBooks[idx].rating = newVal;
+  setTrack(track); renderRead();
+}
+
+/* ===== Хотелки ===== */
+function addWish(){
+  const title = prompt('Название книги:'); if (!title) return;
+  const author = prompt('Автор:') || '';
+  const wish = store.get('wish'); wish.push({id:Date.now(), title, author}); store.set('wish', wish);
+  renderWish();
+}
+function delWish(id){ store.set('wish', store.get('wish').filter(w => w.id !== id)); renderWish(); }
+function renderWish(){
+  const wrap = document.getElementById('wish-list'); wrap.innerHTML = '';
+  const wish = store.get('wish');
+  if (!wish.length){ wrap.innerHTML = '<p class="empty">Пока пусто.</p>'; return; }
+  wish.forEach(w => {
+    const el = document.createElement('div'); el.className = 'list-item';
+    el.innerHTML = `<div class="info"><strong>${w.title}</strong><small>${w.author}</small></div>
+      <button class="btn-sm danger" onclick="delWish(${w.id})">Удалить</button>`;
+    wrap.appendChild(el);
+  });
+}
+
+/* ===== Утилиты ===== */
+function escapeAttr(s){
+  return String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+}
+
+/* ===== Рендер всего ===== */
+function renderAll(){
+  renderLibrary(); renderPlans(); renderRead(); renderWish();
+}
+renderAll();
+</script>
+
+</body>
+</html>
