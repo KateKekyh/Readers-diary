@@ -22,8 +22,6 @@
     --border:#d8c7b0;
     --shadow:0 6px 20px rgba(107,79,58,.12);
     --fire:#e67e22;
-
-    /* Главная — палитра коллажа */
     --hero-bg:#e8dcc8;
     --hero-ink:#2e1f14;
     --hero-soft:#8a7a68;
@@ -39,7 +37,6 @@
   }
   h1,h2,h3{font-family:'Marck Script', cursive; font-weight:400; letter-spacing:.5px;}
 
-  /* ===== Шапка ===== */
   header{
     background:linear-gradient(135deg, var(--brown), var(--brown-dark));
     color:var(--cream);padding:18px 32px;
@@ -63,7 +60,7 @@
   h2{margin-bottom:18px;color:var(--brown);font-size:2rem;}
   h2::after{content:"";display:block;width:60px;height:2px;background:var(--dusty-rose);margin-top:4px;border-radius:2px;}
 
-  /* ===== ГЛАВНАЯ — коллаж ===== */
+  /* ===== ГЛАВНАЯ ===== */
   .hero-page{
     position:relative;
     background:var(--hero-bg);
@@ -78,144 +75,78 @@
     justify-content:space-between;
     isolation:isolate;
   }
-  /* фактура бумаги */
   .hero-page::before{
     content:"";
     position:absolute;inset:0;
     background:
       radial-gradient(circle at 30% 20%, rgba(255,255,255,.18), transparent 50%),
       radial-gradient(circle at 80% 70%, rgba(0,0,0,.05), transparent 60%);
-    pointer-events:none;
-    z-index:0;
+    pointer-events:none;z-index:0;
   }
-
-  /* Декоративные коллажные элементы */
-  .collage{
-    position:absolute;inset:0;pointer-events:none;z-index:1;
-  }
-  /* Левая верхняя группа: конверты + розы */
+  .collage{position:absolute;inset:0;pointer-events:none;z-index:1;}
   .collage-top-left{
     position:absolute;top:0;left:0;width:55%;height:45%;
     background-image:url('images/hero-top-left.png');
-    background-size:contain;
-    background-repeat:no-repeat;
-    background-position:top left;
+    background-size:contain;background-repeat:no-repeat;background-position:top left;
   }
-  /* Правый нижний угол: книги + свеча + цветы */
   .collage-bottom-right{
     position:absolute;bottom:0;right:0;width:60%;height:55%;
     background-image:url('images/hero-bottom-right.png');
-    background-size:contain;
-    background-repeat:no-repeat;
-    background-position:bottom right;
+    background-size:contain;background-repeat:no-repeat;background-position:bottom right;
   }
-  /* Лилии справа сверху */
   .collage-right{
     position:absolute;top:15%;right:-20px;width:200px;height:300px;
     background-image:url('images/hero-lily.png');
     background-size:contain;background-repeat:no-repeat;
     opacity:.95;
   }
-  /* Текстовая страница в правом нижнем углу (фон под текстом) */
-  .collage-paper{
-    position:absolute;bottom:8%;right:6%;width:36%;height:40%;
-    background:rgba(232,220,200,.0);
-    background-image:url('images/hero-paper.png');
-    background-size:cover;
-    transform:rotate(-4deg);
-    opacity:.0; /* при наличии картинки — раскомментируйте opacity */
-    pointer-events:none;
-  }
-
-  /* Если картинок нет — рисуем декоративные фигуры */
   .hero-page::after{
     content:"";
     position:absolute;
-    width:100%;height:100%;
-    inset:0;
+    width:100%;height:100%;inset:0;
     background:
-      /* конверт слева сверху — угол */
       linear-gradient(135deg, transparent 48%, #d9c4a8 49%, #d9c4a8 51%, transparent 52%) top left/220px 160px no-repeat,
-      /* конверт второй */
       linear-gradient(135deg, transparent 48%, #cfb794 49%, #cfb794 51%, transparent 52%) 80px 40px/180px 130px no-repeat,
-      /* книги справа снизу — стопка */
       linear-gradient(to top, #8a6a43 0 20px, transparent 20px) right 100px bottom 60px/220px 220px no-repeat,
       linear-gradient(to top, #a8865a 0 14px, transparent 14px) right 120px bottom 90px/180px 180px no-repeat,
       linear-gradient(to top, #c9a97a 0 12px, transparent 12px) right 140px bottom 120px/140px 140px no-repeat;
-    opacity:.85;
-    z-index:0;
-    pointer-events:none;
+    opacity:.85;z-index:0;pointer-events:none;
   }
-
   .hero-inner{
-    position:relative;
-    z-index:2;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    padding:70px 24px 40px;
-    text-align:center;
-    flex:1;
+    position:relative;z-index:2;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    padding:70px 24px 40px;text-align:center;flex:1;
   }
   .hero-eyebrow{
-    font-family:'Cormorant Garamond', serif;
-    font-size:.85rem;
-    letter-spacing:6px;
-    color:var(--hero-soft);
-    text-transform:uppercase;
-    margin-bottom:20px;
+    font-family:'Cormorant Garamond', serif;font-size:.85rem;
+    letter-spacing:6px;color:var(--hero-soft);text-transform:uppercase;margin-bottom:20px;
   }
   .hero-title{
     font-family:'Playfair Display', 'Marck Script', serif;
-    font-weight:900;
-    font-size:clamp(2.4rem, 7vw, 5rem);
-    color:var(--hero-ink);
-    letter-spacing:2px;
-    line-height:1.05;
-    text-transform:uppercase;
-    margin-bottom:14px;
-    position:relative;
+    font-weight:900;font-size:clamp(2.4rem, 7vw, 5rem);
+    color:var(--hero-ink);letter-spacing:2px;line-height:1.05;
+    text-transform:uppercase;margin-bottom:14px;position:relative;
     text-shadow:0 2px 0 rgba(255,255,255,.3);
   }
   .hero-title span{display:block;}
   .hero-divider{
     display:flex;align-items:center;justify-content:center;gap:14px;
-    margin:22px 0 30px;
-    color:var(--hero-ink);
-    width:min(420px, 90%);
+    margin:22px 0 30px;color:var(--hero-ink);width:min(420px, 90%);
   }
-  .hero-divider::before,.hero-divider::after{
-    content:"";flex:1;height:1px;background:var(--hero-ink);opacity:.35;
-  }
-  .hero-divider .dot{
-    font-size:1rem;opacity:.7;letter-spacing:8px;
-  }
+  .hero-divider::before,.hero-divider::after{content:"";flex:1;height:1px;background:var(--hero-ink);opacity:.35;}
+  .hero-divider .dot{font-size:1rem;opacity:.7;letter-spacing:8px;}
 
   .nav-cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
-    gap:14px;
-    max-width:760px;
-    width:100%;
-    margin:0 auto;
-    position:relative;
-    z-index:3;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:14px;max-width:760px;width:100%;margin:0 auto;
+    position:relative;z-index:3;
   }
   .nav-card{
-    background:rgba(250,245,236,.85);
-    backdrop-filter:blur(4px);
-    border:1px solid #c9b79a;
-    border-radius:14px;
-    padding:22px 14px;
-    text-align:center;
-    cursor:pointer;
-    transition:.28s;
-    font-size:1.05rem;
-    color:var(--hero-ink);
-    font-family:'Caveat', cursive;
-    box-shadow:0 3px 12px rgba(74,53,38,.12);
-    position:relative;
+    background:rgba(250,245,236,.85);backdrop-filter:blur(4px);
+    border:1px solid #c9b79a;border-radius:14px;
+    padding:22px 14px;text-align:center;cursor:pointer;transition:.28s;
+    font-size:1.05rem;color:var(--hero-ink);font-family:'Caveat', cursive;
+    box-shadow:0 3px 12px rgba(74,53,38,.12);position:relative;
   }
   .nav-card::before{
     content:"";position:absolute;inset:4px;border:1px solid rgba(74,53,38,.12);
@@ -224,41 +155,21 @@
   .nav-card:hover{
     transform:translateY(-6px) rotate(-.5deg);
     box-shadow:0 14px 30px rgba(74,53,38,.22);
-    background:rgba(255,251,244,.95);
-    border-color:var(--brown);
+    background:rgba(255,251,244,.95);border-color:var(--brown);
   }
   .nav-card .emoji{font-size:2rem;display:block;margin-bottom:8px;}
   .nav-card .label{
-    font-family:'Playfair Display', serif;
-    font-weight:600;
-    text-transform:uppercase;
-    letter-spacing:1.5px;
-    font-size:.78rem;
-    color:var(--hero-ink);
+    font-family:'Playfair Display', serif;font-weight:600;
+    text-transform:uppercase;letter-spacing:1.5px;font-size:.78rem;color:var(--hero-ink);
   }
-
   .hero-footer{
-    position:relative;
-    z-index:2;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:14px;
-    padding:14px;
-    font-family:'Cormorant Garamond', serif;
-    font-size:.82rem;
-    letter-spacing:4px;
-    text-transform:uppercase;
-    color:var(--hero-soft);
+    position:relative;z-index:2;display:flex;justify-content:center;align-items:center;
+    gap:14px;padding:14px;font-family:'Cormorant Garamond', serif;
+    font-size:.82rem;letter-spacing:4px;text-transform:uppercase;color:var(--hero-soft);
   }
-  .hero-footer::before,.hero-footer::after{
-    content:"";height:1px;width:60px;background:var(--hero-soft);opacity:.4;
-  }
-  .hero-footer .stars{
-    font-size:.9rem;color:var(--hero-ink);opacity:.5;
-  }
+  .hero-footer::before,.hero-footer::after{content:"";height:1px;width:60px;background:var(--hero-soft);opacity:.4;}
+  .hero-footer .stars{font-size:.9rem;color:var(--hero-ink);opacity:.5;}
 
-  /* Адаптив */
   @media(max-width:800px){
     .hero-page{min-height:560px;}
     .collage-top-left{width:75%;height:40%;}
@@ -274,7 +185,7 @@
     .hero-footer::before,.hero-footer::after{width:30px;}
   }
 
-  /* ===== Библиотека ===== */
+  /* ===== БИБЛИОТЕКА ===== */
   .shelf-wrap{position:relative;margin-bottom:40px;}
   .books-row{display:flex;gap:5px;align-items:flex-end;min-height:140px;flex-wrap:wrap;padding:0 10px;}
   .shelf{
@@ -284,22 +195,83 @@
   .shelf::before,.shelf::after{content:"";position:absolute;bottom:-8px;width:10px;height:8px;background:#8a6a43;border-radius:0 0 3px 3px;}
   .shelf::before{left:14px;}
   .shelf::after{right:14px;}
+
+  .book-spine-wrap{
+    position:relative;
+    display:flex;flex-direction:column;align-items:center;
+  }
   .book-spine{
     width:38px;height:130px;border-radius:4px 4px 0 0;
-    display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:.25s;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    position:relative;transition:.25s;
     box-shadow:inset -4px 0 8px rgba(0,0,0,.18), 2px 0 4px rgba(0,0,0,.1);
     border:1px solid rgba(255,255,255,.15);
   }
-  .book-spine::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:rgba(255,255,255,.15);border-radius:4px 4px 0 0;}
+  .book-spine::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:6px;
+    background:rgba(255,255,255,.15);border-radius:4px 4px 0 0;
+  }
   .book-spine:hover{transform:translateY(-8px);}
   .book-spine span{
     writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;
     font-family:'Caveat', cursive;font-size:.85rem;font-weight:700;padding:6px 0;
-    max-height:120px;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.5);letter-spacing:.5px;
+    max-height:120px;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.5);
+    letter-spacing:.5px;
   }
+  .spine-palette-btn{
+    position:absolute;
+    top:-10px;right:-8px;
+    width:20px;height:20px;border-radius:50%;
+    background:var(--cream);border:1px solid var(--border);
+    color:var(--brown);
+    font-size:.75rem;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    opacity:0;transition:.2s;
+    z-index:4;
+    box-shadow:0 1px 3px rgba(0,0,0,.15);
+  }
+  .book-spine-wrap:hover .spine-palette-btn{opacity:1;}
+  .spine-palette-btn:hover{transform:scale(1.15);background:var(--paper);}
+
+  .spine-color-popup{
+    position:absolute;
+    top:-70px;left:50%;transform:translateX(-50%);
+    background:var(--paper);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:8px;
+    box-shadow:0 8px 24px rgba(74,53,38,.25);
+    z-index:20;
+    display:none;
+    flex-wrap:wrap;gap:6px;
+    width:172px;
+    justify-content:center;
+  }
+  .spine-color-popup.open{display:flex;}
+  .spine-color-popup::after{
+    content:"";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%) rotate(45deg);
+    width:10px;height:10px;background:var(--paper);border-right:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+  }
+  .swatch{
+    width:22px;height:22px;border-radius:5px;cursor:pointer;
+    border:1px solid rgba(0,0,0,.1);
+    transition:.15s;
+    position:relative;
+  }
+  .swatch:hover{transform:scale(1.15);box-shadow:0 0 0 2px var(--dusty-rose);}
+  .swatch.custom{
+    background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.7rem;color:#fff;text-shadow:0 0 2px #000;
+  }
+  .swatch.custom input{position:absolute;inset:0;opacity:0;cursor:pointer;}
+
   .add-spine{
     width:38px;height:130px;border:2px dashed var(--dusty-rose);border-radius:4px;
-    background:rgba(255,255,255,.3);color:var(--dusty-rose);font-size:1.6rem;cursor:pointer;transition:.2s;
+    background:rgba(255,255,255,.3);color:var(--dusty-rose);font-size:1.6rem;
+    cursor:pointer;transition:.2s;
   }
   .add-spine:hover{background:rgba(255,255,255,.6);}
 
@@ -664,14 +636,13 @@
 
 <main>
 
-  <!-- ГЛАВНАЯ — коллаж -->
+  <!-- ГЛАВНАЯ -->
   <section class="page active" id="home">
     <div class="hero-page">
       <div class="collage">
         <div class="collage-top-left"></div>
         <div class="collage-bottom-right"></div>
         <div class="collage-right"></div>
-        <div class="collage-paper"></div>
       </div>
 
       <div class="hero-inner">
@@ -712,7 +683,9 @@
   <!-- БИБЛИОТЕКА -->
   <section class="page" id="library">
     <h2>Библиотека</h2>
-    <p style="margin-bottom:14px;color:var(--mauve);font-style:italic;">Кликните по корешку — откроется карточка книги. «+» — новый корешок.</p>
+    <p style="margin-bottom:14px;color:var(--mauve);font-style:italic;">
+      Клик по корешку — карточка книги. Наведите на корешок и нажмите 🎨, чтобы выбрать цвет. «+» — новый корешок.
+    </p>
     <div class="shelf-wrap">
       <div id="shelf" class="books-row"></div>
       <div class="shelf"></div>
@@ -750,7 +723,6 @@
     <h2>Заполнение книги</h2>
     <form id="bookForm" onsubmit="saveBook(event)">
       <div class="book-form-wrap">
-
         <div class="form-top">
           <div class="cover-frame" id="cover-frame">
             <img id="cover-preview" class="cover-img" alt="Обложка">
@@ -968,27 +940,22 @@ function setRating(type, value){
 
 function updateRating(type){
   const val = ratingState[type];
-
   if (type === 'stars' || type === 'drops'){
     document.querySelectorAll(`#${type} .icon-wrap`).forEach(wrap => {
       const i = +wrap.dataset.value;
       const svgFill = wrap.querySelector('svg.fill');
       const pFill = svgFill.querySelector('path');
       let filled = val >= i ? 1 : (val >= i - 0.5 ? 0.5 : 0);
-
       if (filled === 0){
-        pFill.style.fill = 'none';
-        pFill.style.opacity = 0;
+        pFill.style.fill = 'none'; pFill.style.opacity = 0;
         wrap.querySelector('svg.base path').style.stroke = 'var(--border)';
         svgFill.style.clipPath = 'none';
       } else if (filled === 1){
-        pFill.style.fill = colors[type];
-        pFill.style.opacity = 1;
+        pFill.style.fill = colors[type]; pFill.style.opacity = 1;
         wrap.querySelector('svg.base path').style.stroke = colors[type];
         svgFill.style.clipPath = 'none';
       } else {
-        pFill.style.fill = colors[type];
-        pFill.style.opacity = 1;
+        pFill.style.fill = colors[type]; pFill.style.opacity = 1;
         wrap.querySelector('svg.base path').style.stroke = colors[type];
         svgFill.style.clipPath = 'inset(0 50% 0 0)';
       }
@@ -1001,7 +968,6 @@ function updateRating(type){
       else if (val >= i - 0.5) el.classList.add('half');
     });
   }
-
   const display = Number.isInteger(val) ? val : val.toFixed(1);
   document.getElementById(type+'-val').textContent = `${labels[type]}: ${display} / 10`;
 }
@@ -1020,13 +986,11 @@ function previewCover(e){
   reader.onload = ev => {
     coverData = ev.target.result;
     const img = document.getElementById('cover-preview');
-    img.src = coverData;
-    img.style.display = 'block';
+    img.src = coverData; img.style.display = 'block';
     document.getElementById('cover-placeholder').style.display = 'none';
   };
   reader.readAsDataURL(file);
 }
-
 function toggleSeries(){
   const val = document.getElementById('f-series').value;
   document.getElementById('series-field').style.display = val === 'yes' ? 'flex' : 'none';
@@ -1050,21 +1014,16 @@ function renderAestheticPreview(){
   const wrap = document.getElementById('aesthetic-preview');
   wrap.innerHTML = '';
   aestheticImages.forEach((src,i) => {
-    const div = document.createElement('div');
-    div.className = 'thumb';
+    const div = document.createElement('div'); div.className = 'thumb';
     div.innerHTML = `<img src="${src}"><button class="remove" type="button" onclick="removeAesthetic(${i})">✕</button>`;
     wrap.appendChild(div);
   });
 }
-function removeAesthetic(i){
-  aestheticImages.splice(i,1);
-  renderAestheticPreview();
-}
+function removeAesthetic(i){ aestheticImages.splice(i,1); renderAestheticPreview(); }
 
 /* ===== Сохранение книги ===== */
 function saveBook(e){
   e.preventDefault();
-
   const tropes = [];
   document.querySelectorAll('#tropes-list input[type=checkbox]').forEach(cb => {
     if (!cb.checked) return;
@@ -1096,7 +1055,6 @@ function saveBook(e){
     aesthetic: [...aestheticImages],
     review: document.getElementById('f-review').value
   };
-
   const books = store.get('books'); books.push(book); store.set('books', books);
 
   const lib = store.get('library');
@@ -1120,35 +1078,112 @@ function saveBook(e){
 }
 
 /* ===== Библиотека ===== */
+const PALETTE = [
+  '#6b4f3a', '#8c7a8f', '#b58a85', '#b3a7c9',
+  '#a8865a', '#8a6a43', '#c9a97a', '#9c7a6a',
+  '#7a6a8c', '#ad8a7a', '#7d8b6a', '#5a6b7a'
+];
+
 function randomColor(){
-  const palette=['#6b4f3a','#8c7a8f','#b58a85','#b3a7c9','#a8865a','#8a6a43','#c9a97a','#9c7a6a','#7a6a8c','#ad8a7a'];
-  return palette[Math.floor(Math.random()*palette.length)];
+  return PALETTE[Math.floor(Math.random()*PALETTE.length)];
 }
+
 function renderLibrary(){
   const wrap = document.getElementById('shelf');
   const lib = store.get('library');
   wrap.innerHTML = '';
   if (lib.length === 0){ wrap.innerHTML = '<p class="empty">Пока пусто. Добавьте первый корешок.</p>'; }
-  lib.forEach(b => {
+
+  lib.forEach((b, idx) => {
+    const holder = document.createElement('div');
+    holder.className = 'book-spine-wrap';
+    holder.style.position = 'relative';
+
+    // Корешок
     const el = document.createElement('div');
     el.className = 'book-spine';
     el.style.background = b.color;
     el.innerHTML = `<span>${b.title}</span>`;
     el.title = 'Открыть карточку книги';
     el.onclick = () => showBookDetail(b.id);
-    wrap.appendChild(el);
+    holder.appendChild(el);
+
+    // Кнопка палитры
+    const btn = document.createElement('button');
+    btn.className = 'spine-palette-btn';
+    btn.type = 'button';
+    btn.title = 'Изменить цвет';
+    btn.innerHTML = '🎨';
+    holder.appendChild(btn);
+
+    // Всплывающая палитра
+    const popup = document.createElement('div');
+    popup.className = 'spine-color-popup';
+    PALETTE.forEach(color => {
+      const sw = document.createElement('div');
+      sw.className = 'swatch';
+      sw.style.background = color;
+      sw.title = color;
+      sw.onclick = (e) => {
+        e.stopPropagation();
+        b.color = color;
+        store.set('library', lib);
+        renderLibrary();
+      };
+      popup.appendChild(sw);
+    });
+    // Свой цвет
+    const customSw = document.createElement('label');
+    customSw.className = 'swatch custom';
+    customSw.innerHTML = '＋<input type="color" value="' + b.color + '">';
+    customSw.querySelector('input').addEventListener('input', e => {
+      b.color = e.target.value;
+      store.set('library', lib);
+      // обновляем только этот корешок без перерисовки всей палитры
+      el.style.background = e.target.value;
+    });
+    customSw.querySelector('input').addEventListener('change', e => {
+      b.color = e.target.value;
+      store.set('library', lib);
+      renderLibrary();
+    });
+    popup.appendChild(customSw);
+
+    holder.appendChild(popup);
+
+    // Открытие/закрытие палитры
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      // закрываем другие открытые
+      document.querySelectorAll('.spine-color-popup.open').forEach(p => {
+        if (p !== popup) p.classList.remove('open');
+      });
+      popup.classList.toggle('open');
+    };
+
+    wrap.appendChild(holder);
   });
+
+  // Кнопка «+»
   const add = document.createElement('button');
-  add.className = 'add-spine'; add.textContent = '+';
+  add.className = 'add-spine';
+  add.textContent = '+';
   add.onclick = () => {
     const t = prompt('Название книги на корешке:');
     if (!t) return;
+    // по умолчанию — случайный цвет, потом можно поменять через палитру
     const lib = store.get('library');
     lib.push({id:Date.now(), title:t, color:randomColor()});
-    store.set('library', lib); renderLibrary();
+    store.set('library', lib);
+    renderLibrary();
   };
   wrap.appendChild(add);
 }
+
+// Закрытие попапов по клику вне
+document.addEventListener('click', () => {
+  document.querySelectorAll('.spine-color-popup.open').forEach(p => p.classList.remove('open'));
+});
 
 function showBookDetail(id){
   const book = store.get('books').find(b => b.id === id);
