@@ -322,128 +322,277 @@
   }
   .add-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(107,79,58,.3);}
 
-  /* ===== ПРОЧИТАНО — трекер ===== */
+  /* ===== ПРОЧИТАНО — ТРЕКЕР (НОВЫЙ ДИЗАЙН В ЦВЕТАХ САЙТА) ===== */
   .year-block{
-    background:var(--paper);border:1px solid var(--border);border-radius:14px;
-    padding:16px 20px;margin-bottom:16px;box-shadow:0 2px 10px rgba(107,79,58,.08);
+    background:transparent;border:none;box-shadow:none;
+    padding:0;margin-bottom:20px;
   }
   .year-block>summary{
-    cursor:pointer;font-weight:600;color:var(--brown);font-size:1.4rem;
+    cursor:pointer;font-weight:600;color:var(--brown);font-size:1.5rem;
     font-family:'Caveat',cursive;list-style:none;display:flex;align-items:center;gap:10px;
+    padding:10px 15px; background:var(--sand); border-radius:10px; margin-bottom:15px;
   }
   .year-block>summary::-webkit-details-marker{display:none;}
-  .year-block>summary::before{content:"✦";color:var(--dusty-rose);font-size:1.1rem;transition:.2s;}
+  .year-block>summary::before{content:"✦";color:var(--brown-dark);font-size:1.2rem;transition:.2s;}
   .year-block[open]>summary::before{transform:rotate(90deg);}
-  .year-block>summary .year-count{
-    margin-left:auto;font-size:.95rem;color:var(--mauve);font-style:italic;font-family:'Cormorant Garamond',serif;
-  }
-
+  
   .month-block{
-    background:#fffdf8;border:1px solid var(--border);border-radius:14px;
-    margin-top:16px;overflow:hidden;box-shadow:0 2px 8px rgba(107,79,58,.06);
+    margin-top:16px;
   }
   .month-block>summary{
-    cursor:pointer;padding:14px 20px;font-weight:600;color:var(--brown-dark);
-    font-family:'Caveat',cursive;font-size:1.3rem;background:rgba(216,199,176,.2);
-    display:flex;align-items:center;gap:10px;list-style:none;
-  }
-  .month-block>summary::-webkit-details-marker{display:none;}
-  .month-block>summary::after{content:"▾";margin-left:auto;transition:.2s;color:var(--dusty-rose);}
-  .month-block[open]>summary::after{transform:rotate(180deg);}
-
-  .month-content{padding:24px 22px;}
-
-  .tracker-head{
-    display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;
-    margin-bottom:20px;padding-bottom:16px;border-bottom:1px dashed var(--border);
-  }
-  .tracker-title{
-    font-family:'Marck Script',cursive;font-size:2rem;color:var(--brown-dark);
-    text-align:center;letter-spacing:2px;line-height:1.1;
-  }
-  .tracker-title small{
-    display:block;font-family:'Cormorant Garamond',serif;font-size:.9rem;
-    letter-spacing:2px;color:var(--mauve);margin-top:6px;font-style:italic;text-transform:uppercase;
-  }
-  .goal-box{
-    border:1px dashed var(--mauve);border-radius:10px;padding:10px 14px;
-    background:rgba(181,138,133,.06);font-size:.92rem;color:var(--brown);
-  }
-  .goal-box label{display:block;font-family:'Caveat',cursive;font-size:1.1rem;color:var(--mauve);margin-bottom:4px;}
-  .goal-box input{
-    width:100%;border:none;background:transparent;border-bottom:1px solid var(--border);
-    padding:4px 0;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--text);
-  }
-  .goal-box input:focus{outline:none;border-bottom-color:var(--dusty-rose);}
-
-  .days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:20px;}
-  @media(max-width:700px){ .days-grid{grid-template-columns:repeat(4,1fr);} }
-  .day-cell{
-    border:1px solid var(--border);border-radius:8px;padding:8px 6px;
-    background:#fffdf8;display:flex;flex-direction:column;align-items:center;
-    min-height:110px;transition:.2s;position:relative;
-  }
-  .day-cell:hover{border-color:var(--dusty-rose);box-shadow:0 2px 8px rgba(181,138,133,.15);}
-  .day-num{font-family:'Caveat',cursive;font-size:1.1rem;color:var(--brown);font-weight:700;margin-bottom:4px;}
-  .book-icon{width:34px;height:28px;margin:2px 0 4px;stroke:var(--brown);fill:none;stroke-width:1.2;}
-  .day-cell .book-title-input{
-    width:100%;border:none;background:transparent;border-bottom:1px solid var(--border);
-    font-family:'Cormorant Garamond',serif;font-size:.78rem;text-align:center;color:var(--text);padding:2px 0;
-  }
-  .day-cell .book-title-input:focus{outline:none;border-bottom-color:var(--dusty-rose);}
-  .day-cell .pages-input{
-    width:100%;border:none;background:transparent;font-family:'Cormorant Garamond',serif;
-    font-size:.85rem;text-align:center;color:var(--brown);padding:3px 0;margin-top:4px;
-  }
-  .day-cell .pages-input:focus{outline:none;}
-  .day-cell .pages-label{font-size:.7rem;color:var(--mauve);letter-spacing:.5px;text-transform:uppercase;}
-  .day-cell .pages-wrap{
-    display:flex;align-items:center;gap:3px;width:100%;justify-content:center;
-    border-top:1px dotted var(--border);margin-top:4px;padding-top:2px;
+    display:none; 
   }
 
-  .tracker-bottom{display:grid;grid-template-columns:1.2fr 1.2fr 1fr;gap:14px;}
-  @media(max-width:900px){ .tracker-bottom{grid-template-columns:1fr;} }
+  /* Новый дизайн трекера */
+  .tracker-paper {
+    background: var(--paper); /* Теплый бумажный фон */
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(107,79,58,.08);
+    position: relative;
+    font-family: 'Cormorant Garamond', serif;
+    background-image: linear-gradient(rgba(250,245,236,.95), rgba(250,245,236,.95)), url('images/paper-bg.jpg') center/cover;
+  }
+  
+  .tracker-header-new {
+    text-align: center;
+    margin-bottom: 25px;
+    position: relative;
+  }
+  .tracker-header-new h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    letter-spacing: 5px;
+    margin: 0;
+    color: var(--brown-dark);
+    font-weight: 400;
+  }
+  .tracker-header-new p {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mauve);
+    margin-top: 8px;
+  }
+  .tracker-header-new .stars-deco {
+    color: var(--dusty-rose);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-top: 5px;
+  }
 
-  .mini-card{
-    border:1px solid var(--border);border-radius:10px;padding:14px;
-    background:rgba(216,199,176,.12);
+  .tracker-goal-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 25px;
+    padding: 0 10px;
   }
-  .mini-card h4{
-    font-family:'Caveat',cursive;font-size:1.15rem;color:var(--brown);
-    margin-bottom:10px;display:flex;align-items:center;gap:6px;
+  .month-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    color: var(--brown);
   }
-  .mini-card h4::before{content:"❧";color:var(--dusty-rose);font-size:.9rem;}
+  .month-label span {
+    border-bottom: 1px solid var(--brown);
+    display: inline-block;
+    width: 150px;
+    margin-left: 5px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    text-align: center;
+    color: var(--brown-dark);
+  }
+  
+  .goal-box-new {
+    border: 1px dashed var(--mauve);
+    border-radius: 8px;
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    color: var(--brown);
+    background: rgba(216,199,176,.1);
+    min-width: 220px;
+  }
+  .goal-box-new .circle {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--brown);
+    border-radius: 50%;
+    margin-bottom: 5px;
+  }
+  .goal-box-new .line {
+    display: inline-block;
+    width: 60px;
+    border-bottom: 1px solid var(--brown);
+    margin: 0 5px;
+  }
 
-  .my-books-list{display:flex;flex-direction:column;gap:8px;}
-  .my-book-row{display:flex;align-items:center;gap:6px;font-size:.9rem;}
-  .my-book-num{
-    width:20px;height:20px;border-radius:50%;border:1px solid var(--brown);
-    display:flex;align-items:center;justify-content:center;
-    font-size:.75rem;color:var(--brown);flex-shrink:0;
+  .tracker-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: var(--mauve);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
   }
-  .my-book-row input{
-    flex:1;min-width:0;border:none;background:transparent;
-    border-bottom:1px solid var(--border);padding:2px 0;
-    font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--text);
+  .tracker-divider::before, .tracker-divider::after {
+    content: "";
+    height: 1px;
+    background: var(--border);
+    flex: 1;
+    max-width: 100px;
   }
-  .my-book-row input:focus{outline:none;border-bottom-color:var(--dusty-rose);}
 
-  .mini-stars{display:flex;gap:1px;flex-shrink:0;}
-  .mini-star{position:relative;width:14px;height:14px;cursor:pointer;display:inline-block;}
-  .mini-star svg{position:absolute;inset:0;width:100%;height:100%;stroke:var(--border);fill:none;stroke-width:1.5;}
-  .mini-star svg.f{stroke:var(--gold);}
-  .mini-star .hit{position:absolute;top:0;bottom:0;width:50%;z-index:2;}
-  .mini-star .hit.l{left:0;}
-  .mini-star .hit.r{right:0;}
-
-  .quote-textarea, .notes-textarea{
-    width:100%;min-height:110px;border:none;background:transparent;
-    font-family:'Caveat',cursive;font-size:1.15rem;color:var(--brown-dark);line-height:1.7;padding:4px 0;
-    background-image:linear-gradient(transparent 1.65em, var(--border) 1.65em);
-    background-size:100% 1.7em;background-attachment:local;
+  .grid-7 {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    margin-bottom: 30px;
+    background: rgba(255, 253, 248, 0.5); /* Легкий светлый фон для сетки */
   }
-  .quote-textarea:focus,.notes-textarea:focus{outline:none;}
+  .grid-cell {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 5px;
+    text-align: center;
+    min-height: 85px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .grid-cell .num {
+    font-size: 1rem;
+    color: var(--brown);
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .grid-cell .icon {
+    font-size: 1.2rem;
+    color: var(--dusty-rose);
+    margin: 5px 0;
+  }
+  .grid-cell .lines {
+    font-size: 0.7rem;
+    color: var(--mauve);
+    text-align: left;
+    padding-left: 5px;
+  }
+  .grid-cell .lines span {
+    display: inline-block;
+    border-bottom: 1px solid var(--border);
+    width: 30px;
+  }
+  .grid-cell.empty-cell {
+    grid-column: span 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--mauve);
+    letter-spacing: 1px;
+    line-height: 1.4;
+    font-style: italic;
+  }
+
+  .tracker-bottom-new {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+  .bottom-box {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 15px;
+    background: rgba(255, 253, 248, 0.6); /* Слегка светлее фона */
+    min-height: 140px;
+  }
+  .bottom-box h4 {
+    text-align: center;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--brown);
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 5px;
+    position: relative;
+  }
+  .bottom-box h4::after {
+    content: "❦";
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--paper);
+    padding: 0 5px;
+    color: var(--dusty-rose);
+    font-size: 0.8rem;
+  }
+  
+  .book-row-new {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+  }
+  .book-row-new .title {
+    flex: 1;
+    border-bottom: 1px solid var(--border);
+    margin-right: 10px;
+    padding-bottom: 2px;
+    display: flex;
+    color: var(--text);
+  }
+  .book-row-new .title span {
+    margin-right: 5px;
+    color: var(--brown);
+    font-weight: bold;
+  }
+  .book-row-new .stars {
+    color: var(--dusty-rose); /* Звездочки в цвет пыльной розы */
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+  }
+
+  .quote-area {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem;
+    color: var(--brown-dark);
+    resize: none;
+    min-height: 80px;
+    line-height: 1.5;
+    background-image: linear-gradient(transparent 90%, var(--border) 90%);
+    background-size: 100% 1.5em;
+  }
+  .quote-area:focus { outline: none; }
+  
+  .footer-deco {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--mauve);
+    text-transform: uppercase;
+  }
+  .footer-deco::before { content: "· "; }
+  .footer-deco::after { content: " ·"; }
 
   /* ===== ФОРМА КНИГИ ===== */
   .book-form-wrap{
@@ -616,9 +765,9 @@
     main{padding:16px;}
     header{padding:14px 18px;}
     header h1{font-size:1.5rem;}
-    .tracker-head{grid-template-columns:1fr;}
-    .tracker-title{font-size:1.5rem;}
-    .month-content{padding:16px 12px;}
+    .tracker-bottom-new{grid-template-columns:1fr;}
+    .tracker-header-new h2 { font-size: 1.5rem; letter-spacing: 2px; }
+    .tracker-goal-area { flex-direction: column; align-items: flex-start; gap: 10px;}
     .fields-col .field{flex-direction:column;align-items:flex-start;gap:2px;}
     .fields-col .field label{min-width:0;}
   }
@@ -704,7 +853,7 @@
     <div id="plans-list"></div>
   </section>
 
-  <!-- ПРОЧИТАНО -->
+  <!-- ПРОЧИТАНО (ТРЕКЕР) -->
   <section class="page" id="read">
     <h2>Прочитанное</h2>
     <p style="margin-bottom:14px;color:var(--mauve);font-style:italic;">Трекер чтения по месяцам. Года и месяцы можно сворачивать.</p>
@@ -826,7 +975,6 @@
           <textarea id="f-review" placeholder="Аннотация / мнение…"></textarea>
         </div>
 
-        <!-- НОВЫЙ БЛОК ВМЕСТО ЭСТЕТИКИ -->
         <div class="quote-block">
           <label>Цитаты из книги</label>
           <textarea id="f-quotes" placeholder="Введите понравившиеся цитаты…"></textarea>
@@ -863,7 +1011,6 @@ function go(id){
   document.querySelectorAll('#nav button').forEach(b=>{
     b.classList.toggle('active', b.dataset.page===id);
   });
-  // Если уходим с формы без сохранения — сбрасываем режим редактирования
   if (id !== 'form' && currentEditId !== null) resetFormState();
 
   if (id==='library') renderLibrary();
@@ -1029,7 +1176,6 @@ function fillForm(book) {
   document.getElementById('f-series-name').value = book.series || '';
   toggleSeries();
 
-  // Обложка
   coverData = book.cover || null;
   if (coverData) {
     const img = document.getElementById('cover-preview');
@@ -1040,14 +1186,12 @@ function fillForm(book) {
     document.getElementById('cover-placeholder').style.display = 'flex';
   }
 
-  // Рейтинги
   ratingState.stars = book.rating || 0;
   ratingState.drops = book.tears || 0;
   ratingState.chilis = book.spice || 0;
   ratingState.laughs = book.laughs || 0;
   ['stars','drops','chilis','laughs'].forEach(updateRating);
 
-  // Тропы
   document.querySelectorAll('#tropes-list input[type=checkbox]').forEach(cb => cb.checked = false);
   document.querySelectorAll('#tropes-list .custom-trope-text').forEach(inp => inp.value = '');
   const customTropes = [];
@@ -1066,11 +1210,9 @@ function fillForm(book) {
     }
   });
 
-  // Мнение и Цитаты
   document.getElementById('f-review').value = book.review || '';
   document.getElementById('f-quotes').value = book.quotes || '';
 
-  // Автоматический скролл к форме
   document.getElementById('form').scrollIntoView({behavior: 'smooth'});
 }
 
@@ -1084,7 +1226,6 @@ document.getElementById('bookForm').addEventListener('submit', e => {
 
   const id = document.getElementById('f-edit-id').value || 'book_' + Date.now();
   
-  // Собираем тропы
   const tropes = [];
   document.querySelectorAll('#tropes-list input[type=checkbox]').forEach(cb => {
     if (cb.checked) {
@@ -1113,11 +1254,10 @@ document.getElementById('bookForm').addEventListener('submit', e => {
     laughs: ratingState.laughs,
     tropes,
     review: document.getElementById('f-review').value.trim(),
-    quotes: document.getElementById('f-quotes').value.trim(), // НОВОЕ ПОЛЕ
+    quotes: document.getElementById('f-quotes').value.trim(),
     readMonth: null
   };
 
-  // Сохраняем
   let books = store.get('books');
   const existingIdx = books.findIndex(b => b.id === id);
   if (existingIdx !== -1) {
@@ -1218,7 +1358,6 @@ function renderLibrary() {
     shelf.appendChild(wrap);
   });
 
-  // Кнопка добавления
   const addBtn = document.createElement('button');
   addBtn.className = 'add-spine';
   addBtn.innerHTML = '+';
@@ -1377,7 +1516,7 @@ function removePlan(i) {
   renderPlans();
 }
 
-/* ===== ПРОЧИТАНО ===== */
+/* ===== ПРОЧИТАНО (ТРЕКЕР) ===== */
 function renderRead() {
   const tree = document.getElementById('read-tree');
   const data = store.get('readData', { years: {} });
@@ -1399,17 +1538,106 @@ function renderRead() {
     months.forEach(month => {
       const monthBlock = document.createElement('details');
       monthBlock.className = 'month-block';
-      monthBlock.innerHTML = `<summary>${month}</summary>`;
+      monthBlock.open = true;
       
-      const content = document.createElement('div');
-      content.className = 'month-content';
-      content.innerHTML = `<p style="text-align:center;color:var(--mauve);">Трекер для ${month} ${year} (в разработке)</p>`;
-      monthBlock.appendChild(content);
+      const monthData = data.years[year].months[month];
+      
+      let daysHtml = '';
+      const daysInMonth = new Date(year, getMonthIndex(month) + 1, 0).getDate();
+      
+      for (let d = 1; d <= daysInMonth; d++) {
+        const pagesVal = (monthData.days && monthData.days[d]) ? monthData.days[d] : '';
+        daysHtml += `
+          <div class="grid-cell">
+            <div class="num">${d}</div>
+            <div class="icon">📖</div>
+            <div class="lines">стр. <span>${pagesVal}</span></div>
+          </div>
+        `;
+      }
+
+      let booksHtml = '';
+      const booksForMonth = monthData.books || [];
+      for(let i=0; i<5; i++) {
+        const b = booksForMonth[i];
+        const title = b ? b.title : '';
+        const rating = b ? b.rating : 0;
+        const starsHtml = '★'.repeat(Math.round(rating/2)) + '☆'.repeat(5-Math.round(rating/2));
+        booksHtml += `
+          <div class="book-row-new">
+            <div class="title"><span>${i+1}</span> <span style="border-bottom:1px solid var(--border); width:100%;">&nbsp;${title}</span></div>
+            <div class="stars">${starsHtml}</div>
+          </div>
+        `;
+      }
+
+      monthBlock.innerHTML = `
+        <div class="tracker-paper">
+          <div class="tracker-header-new">
+            <h2>ТРЕКЕР ЧТЕНИЯ</h2>
+            <p>каждая страница — шаг к твоей лучшей версии</p>
+            <div class="stars-deco">✦ · ✦ · ✦</div>
+          </div>
+          
+          <div class="tracker-goal-area">
+            <div class="month-label">
+              МЕСЯЦ: <span>${month} ${year}</span>
+            </div>
+            <div class="goal-box-new">
+              МОЯ ЦЕЛЬ НА МЕСЯЦ:<br>
+              <div style="margin-top:5px;">
+                <span class="circle"></span> 
+                <span class="line"></span> страниц / книг
+              </div>
+            </div>
+          </div>
+
+          <div class="tracker-divider">
+            <span>❦</span> каждый день — новая глава <span>❦</span>
+          </div>
+
+          <div class="grid-7">
+            ${daysHtml}
+            ${daysInMonth % 7 !== 0 ? `<div class="grid-cell empty-cell" style="grid-column: span ${7 - (daysInMonth % 7)};">книги — это друзья,<br>которые никогда не подведут</div>` : ''}
+          </div>
+
+          <div class="tracker-bottom-new">
+            <div class="bottom-box">
+              <h4>мои книги в этом месяце</h4>
+              ${booksHtml}
+            </div>
+            <div class="bottom-box">
+              <h4>любимая цитата месяца</h4>
+              <textarea class="quote-area">${monthData.quote || ''}</textarea>
+            </div>
+            <div class="bottom-box">
+              <h4>заметки</h4>
+              <textarea class="quote-area">${monthData.notes || ''}</textarea>
+            </div>
+          </div>
+          
+          <div class="footer-deco">читай · мечтай · расти</div>
+        </div>
+      `;
+      
+      monthBlock.querySelectorAll('.quote-area').forEach((textarea, idx) => {
+        textarea.addEventListener('input', (e) => {
+          if (idx === 0) monthData.quote = e.target.value;
+          else monthData.notes = e.target.value;
+          store.set('readData', data);
+        });
+      });
+
       yearBlock.appendChild(monthBlock);
     });
 
     tree.appendChild(yearBlock);
   });
+}
+
+function getMonthIndex(monthName) {
+  const months = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+  return months.indexOf(monthName);
 }
 
 function addYear() {
@@ -1426,16 +1654,24 @@ function addYear() {
 }
 
 function addMonthPrompt() {
-  const year = prompt('Введите год:');
+  const year = prompt('Введите год (например, 2024):');
   if (!year) return;
   const month = prompt('Введите месяц (например, Январь):');
   if (!month) return;
+  
+  const months = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+  const formattedMonth = months.find(m => m.toLowerCase() === month.toLowerCase());
+  if (!formattedMonth) {
+    alert('Пожалуйста, введите корректное название месяца (например, Январь).');
+    return;
+  }
+
   const data = store.get('readData', { years: {} });
   if (!data.years[year]) {
     data.years[year] = { months: {} };
   }
-  if (!data.years[year].months[month]) {
-    data.years[year].months[month] = { days: {}, books: [] };
+  if (!data.years[year].months[formattedMonth]) {
+    data.years[year].months[formattedMonth] = { days: {}, books: [], quote: '', notes: '' };
     store.set('readData', data);
     renderRead();
   } else {
