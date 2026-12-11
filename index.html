@@ -322,7 +322,7 @@
   }
   .add-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(107,79,58,.3);}
 
-  /* ===== ПРОЧИТАНО — ТРЕКЕР (НОВЫЙ ДИЗАЙН В ЦВЕТАХ САЙТА) ===== */
+  /* ===== ПРОЧИТАНО — ТРЕКЕР ===== */
   .year-block{
     background:transparent;border:none;box-shadow:none;
     padding:0;margin-bottom:20px;
@@ -343,9 +343,8 @@
     display:none; 
   }
 
-  /* Новый дизайн трекера */
   .tracker-paper {
-    background: var(--paper); /* Теплый бумажный фон */
+    background: var(--paper);
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 30px;
@@ -425,11 +424,20 @@
     border-radius: 50%;
     margin-bottom: 5px;
   }
-  .goal-box-new .line {
-    display: inline-block;
-    width: 60px;
-    border-bottom: 1px solid var(--brown);
-    margin: 0 5px;
+  .goal-input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px dashed var(--border);
+    background: transparent;
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem;
+    color: var(--brown-dark);
+    margin-top: 5px;
+    outline: none;
+  }
+  .goal-input:focus {
+    border-bottom-color: var(--dusty-rose);
   }
 
   .tracker-divider {
@@ -457,7 +465,7 @@
     border-top: 1px solid var(--border);
     border-left: 1px solid var(--border);
     margin-bottom: 30px;
-    background: rgba(255, 253, 248, 0.5); /* Легкий светлый фон для сетки */
+    background: rgba(255, 253, 248, 0.5);
   }
   .grid-cell {
     border-right: 1px solid var(--border);
@@ -486,11 +494,23 @@
     color: var(--mauve);
     text-align: left;
     padding-left: 5px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
   }
-  .grid-cell .lines span {
-    display: inline-block;
-    border-bottom: 1px solid var(--border);
+  .grid-cell .lines input {
     width: 30px;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    color: var(--brown-dark);
+    text-align: center;
+    outline: none;
+  }
+  .grid-cell .lines input:focus {
+    border-bottom-color: var(--dusty-rose);
   }
   .grid-cell.empty-cell {
     grid-column: span 4;
@@ -516,7 +536,7 @@
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 15px;
-    background: rgba(255, 253, 248, 0.6); /* Слегка светлее фона */
+    background: rgba(255, 253, 248, 0.6);
     min-height: 140px;
   }
   .bottom-box h4 {
@@ -545,27 +565,45 @@
   .book-row-new {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: center;
     margin-bottom: 10px;
     font-size: 0.9rem;
+    gap: 5px;
   }
-  .book-row-new .title {
-    flex: 1;
-    border-bottom: 1px solid var(--border);
-    margin-right: 10px;
-    padding-bottom: 2px;
-    display: flex;
-    color: var(--text);
-  }
-  .book-row-new .title span {
-    margin-right: 5px;
+  .book-row-new .num {
     color: var(--brown);
     font-weight: bold;
+    width: 15px;
   }
-  .book-row-new .stars {
-    color: var(--dusty-rose); /* Звездочки в цвет пыльной розы */
-    font-size: 0.8rem;
-    letter-spacing: 2px;
+  .book-row-new input.book-title-input {
+    flex: 1;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    color: var(--brown-dark);
+    outline: none;
+    padding-bottom: 2px;
+    min-width: 0;
+  }
+  .book-row-new input.book-title-input:focus {
+    border-bottom-color: var(--dusty-rose);
+  }
+  .book-row-new .mini-stars {
+    display: flex;
+    gap: 1px;
+    flex-shrink: 0;
+  }
+  .mini-star {
+    font-size: 0.9rem;
+    color: var(--border);
+    cursor: pointer;
+    transition: color 0.1s;
+    user-select: none;
+  }
+  .mini-star.filled {
+    color: var(--dusty-rose);
   }
 
   .quote-area {
@@ -580,8 +618,8 @@
     line-height: 1.5;
     background-image: linear-gradient(transparent 90%, var(--border) 90%);
     background-size: 100% 1.5em;
+    outline: none;
   }
-  .quote-area:focus { outline: none; }
   
   .footer-deco {
     text-align: center;
@@ -1022,7 +1060,7 @@ document.querySelectorAll('#nav button').forEach(b=>{
   b.onclick=()=>go(b.dataset.page);
 });
 
-/* ===== РЕЙТИНГИ ===== */
+/* ===== РЕЙТИНГИ (ФОРМА) ===== */
 const ratingState = { stars:0, drops:0, chilis:0, laughs:0 };
 const paths = {
   stars: 'M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9z',
@@ -1551,7 +1589,7 @@ function renderRead() {
           <div class="grid-cell">
             <div class="num">${d}</div>
             <div class="icon">📖</div>
-            <div class="lines">стр. <span>${pagesVal}</span></div>
+            <div class="lines">стр. <input type="number" value="${pagesVal}" onchange="saveDay('${year}', '${month}', ${d}, this.value)"></div>
           </div>
         `;
       }
@@ -1562,11 +1600,18 @@ function renderRead() {
         const b = booksForMonth[i];
         const title = b ? b.title : '';
         const rating = b ? b.rating : 0;
-        const starsHtml = '★'.repeat(Math.round(rating/2)) + '☆'.repeat(5-Math.round(rating/2));
+        
+        let starsHtml = '';
+        for(let s=1; s<=5; s++) {
+            const isFilled = (s * 2) <= rating;
+            starsHtml += `<span class="mini-star ${isFilled ? 'filled' : ''}" onclick="setMiniRating('${year}', '${month}', ${i}, ${s*2})">★</span>`;
+        }
+
         booksHtml += `
           <div class="book-row-new">
-            <div class="title"><span>${i+1}</span> <span style="border-bottom:1px solid var(--border); width:100%;">&nbsp;${title}</span></div>
-            <div class="stars">${starsHtml}</div>
+            <div class="num">${i+1}</div>
+            <input type="text" class="book-title-input" value="${title}" placeholder="Название..." onchange="saveMonthBook('${year}', '${month}', ${i}, this.value, null)">
+            <div class="mini-stars">${starsHtml}</div>
           </div>
         `;
       }
@@ -1586,8 +1631,7 @@ function renderRead() {
             <div class="goal-box-new">
               МОЯ ЦЕЛЬ НА МЕСЯЦ:<br>
               <div style="margin-top:5px;">
-                <span class="circle"></span> 
-                <span class="line"></span> страниц / книг
+                <input type="text" class="goal-input" value="${monthData.goal || ''}" placeholder="0 страниц / 0 книг" onchange="saveGoal('${year}', '${month}', this.value)">
               </div>
             </div>
           </div>
@@ -1608,31 +1652,60 @@ function renderRead() {
             </div>
             <div class="bottom-box">
               <h4>любимая цитата месяца</h4>
-              <textarea class="quote-area">${monthData.quote || ''}</textarea>
+              <textarea class="quote-area" onchange="saveText('${year}', '${month}', 'quote', this.value)">${monthData.quote || ''}</textarea>
             </div>
             <div class="bottom-box">
               <h4>заметки</h4>
-              <textarea class="quote-area">${monthData.notes || ''}</textarea>
+              <textarea class="quote-area" onchange="saveText('${year}', '${month}', 'notes', this.value)">${monthData.notes || ''}</textarea>
             </div>
           </div>
           
           <div class="footer-deco">читай · мечтай · расти</div>
         </div>
       `;
-      
-      monthBlock.querySelectorAll('.quote-area').forEach((textarea, idx) => {
-        textarea.addEventListener('input', (e) => {
-          if (idx === 0) monthData.quote = e.target.value;
-          else monthData.notes = e.target.value;
-          store.set('readData', data);
-        });
-      });
 
       yearBlock.appendChild(monthBlock);
     });
 
     tree.appendChild(yearBlock);
   });
+}
+
+/* Вспомогательные функции для трекера */
+function saveDay(year, month, day, val) {
+  const data = store.get('readData');
+  if(!data.years[year].months[month].days) data.years[year].months[month].days = {};
+  data.years[year].months[month].days[day] = val ? parseInt(val) : 0;
+  store.set('readData', data);
+}
+
+function saveGoal(year, month, val) {
+  const data = store.get('readData');
+  data.years[year].months[month].goal = val;
+  store.set('readData', data);
+}
+
+function saveText(year, month, field, val) {
+  const data = store.get('readData');
+  data.years[year].months[month][field] = val;
+  store.set('readData', data);
+}
+
+function saveMonthBook(year, month, index, title, rating) {
+  const data = store.get('readData');
+  const monthData = data.years[year].months[month];
+  if(!monthData.books) monthData.books = [];
+  if(!monthData.books[index]) monthData.books[index] = { title: '', rating: 0 };
+  
+  if(title !== null) monthData.books[index].title = title;
+  if(rating !== null) monthData.books[index].rating = rating;
+  
+  store.set('readData', data);
+}
+
+function setMiniRating(year, month, bookIndex, rating) {
+  saveMonthBook(year, month, bookIndex, null, rating);
+  renderRead(); // Перерисовываем для обновления звездочек
 }
 
 function getMonthIndex(monthName) {
@@ -1671,7 +1744,7 @@ function addMonthPrompt() {
     data.years[year] = { months: {} };
   }
   if (!data.years[year].months[formattedMonth]) {
-    data.years[year].months[formattedMonth] = { days: {}, books: [], quote: '', notes: '' };
+    data.years[year].months[formattedMonth] = { days: {}, books: [], goal: '', quote: '', notes: '' };
     store.set('readData', data);
     renderRead();
   } else {
